@@ -1,0 +1,652 @@
+@font-face {
+  font-family: Jua;
+  src: url("assets/jua.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  --forest: #114735;
+  --green: #09754e;
+  --butter: #fff9e9;
+  --display: Jua, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --lift: 0 5px 0 #173c2312, 0 8px 18px #223c191f;
+}
+html, body {
+  height: auto;
+  overflow: visible;
+  background: var(--butter);
+  color: var(--forest);
+  word-break: keep-all;
+}
+.app, .shell, body.fullscreen-active .shell {
+  display: block;
+  height: auto;
+  max-height: none;
+  padding: 0;
+  width: 100%;
+}
+button { cursor: pointer }
+button:focus-visible, summary:focus-visible, select:focus-visible {
+  outline: 4px solid #0564c4;
+  outline-offset: 4px;
+}
+#menuScreen {
+  display: block;
+  font: 400 1rem/1.2 var(--display);
+  text-align: center;
+  overflow: hidden;
+}
+.vista {
+  position: relative;
+  background: #d7eefa var(--scene, url("assets/meadow.webp")) 55% 34% / cover no-repeat;
+  height: clamp(455px, min(68svh, 100svh - 240px), 55vw);
+  min-height: min(38vw, 635px);
+  display: grid;
+  align-items: center;
+}
+.navbar, .wordmark, .launch, #menuScreen button:not(.animal-chip) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.navbar {
+  position: absolute;
+  top: max(22px, env(safe-area-inset-top));
+  width: min(91%, 1480px);
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 12px;
+  z-index: 1;
+}
+.wordmark {
+  margin-right: auto;
+  font-size: clamp(24px, 2.15vw, 36px);
+  letter-spacing: -.055em;
+  text-shadow: 0 2px 0 #ffffffe0;
+}
+.wordmark img { width: 1.48em; margin-right: 6px; filter: drop-shadow(0 2px 1px #4d32002b) }
+#menuScreen button:not(.animal-chip) {
+  border: none;
+  background: #fffdf6;
+  color: var(--forest);
+  border-radius: 60px;
+  font-family: inherit;
+  box-shadow: 0 5px 0 #e3ddc7, 0 10px 16px #23451f2b;
+  transition: transform .2s ease;
+}
+.navbar button { width: 50px; height: 50px }
+#menuScreen svg {
+  width: 25px;
+  height: 25px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+#menuSound[aria-pressed=true] .off, #menuSound[aria-pressed=false] .on { display: none }
+.intro {
+  width: min(49vw, 820px);
+  margin: 38px 0 0 4%;
+  position: relative;
+  padding-bottom: 16px;
+}
+#explorerTitle {
+  margin: 0;
+  font-size: clamp(80px, min(8.1vw, 12svh), 148px);
+  line-height: .99;
+  letter-spacing: -.055em;
+  font-weight: 400;
+  transform: rotate(-3deg);
+  color: #087448;
+  -webkit-text-stroke: .115em white;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 .046em 0 #194a344a) drop-shadow(0 6px 10px #254a2621);
+}
+#explorerTitle span {
+  display: block;
+  color: #ff8310;
+  font-size: 1.13em;
+}
+#missionPreview {
+  font-size: clamp(19px, 1.87vw, 32px);
+  margin: 2.2vh 0 3vh;
+  letter-spacing: -.02em;
+  color: #163d2e;
+  text-shadow: 0 1px 2px #fff, 0 0 12px white, 0 0 24px white;
+}
+.launch { gap: clamp(12px, 1.2vw, 22px) }
+.launch button {
+  gap: .38em;
+  font-size: clamp(21px, 1.85vw, 32px);
+  padding: .68em 1.13em;
+  white-space: nowrap;
+  line-height: 1.1;
+}
+#menuScreen #startBtn {
+  background: linear-gradient(#21ae63, #07904e);
+  color: white;
+  box-shadow: 0 6px 0 #006139, 0 11px 20px #11432242, inset 0 2px 0 #79e69c;
+  text-shadow: 0 2px 0 #086e46;
+  padding-inline: 1.42em;
+}
+#menuScreen .launch svg { width: 1em; height: 1em }
+#menuScreen button:disabled { cursor: progress; opacity: .8 }
+#menuScreen button:not(.animal-chip):active { transform: translateY(4px) }
+.choose {
+  position: relative;
+  padding: 0 0 max(25px, env(safe-area-inset-bottom));
+  background: var(--butter);
+}
+.choose::before {
+  content: "";
+  position: absolute;
+  inset: -3.1vw -10% auto;
+  background: var(--butter);
+  height: 6.2vw;
+  border-radius: 50%;
+}
+.choose h2 {
+  position: relative;
+  margin: 0 0 clamp(16px, 2.4vh, 36px);
+  font-size: clamp(26px, 2.25vw, 39px);
+  letter-spacing: -.035em;
+  font-weight: 400;
+}
+#menuAnimals {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  margin: auto;
+  width: min(85%, 1180px);
+}
+.animal-chip {
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: .54em;
+  align-items: center;
+  padding: 0;
+  font: 400 clamp(20px, 1.68vw, 31px)/1.1 var(--display);
+  border-radius: 25px;
+  background: transparent;
+  color: var(--forest);
+}
+.portrait {
+  position: relative;
+  display: block;
+  width: clamp(84px, min(10.1vw, 15svh), 159px);
+  border-radius: 50%;
+  box-shadow: var(--lift);
+  background: #fff;
+  padding: 5px;
+  transition: transform .2s;
+}
+.portrait img { width: 100%; display: block; aspect-ratio: 1; border-radius: inherit }
+.active .portrait {
+  box-shadow: 0 0 0 5px #ffbc14, 0 9px 0 #e89d2c, 0 14px 20px #72490c22;
+}
+.active .portrait::after {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  position: absolute;
+  bottom: -3%;
+  right: -3%;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #087b50;
+  border: 3px solid white;
+  color: white;
+  font: 900 1em/1 sans-serif;
+}
+@media (hover: hover) {
+  .animal-chip:hover .portrait { transform: translateY(-6px) rotate(-4deg) }
+  #menuScreen button:not(.animal-chip):hover { transform: translateY(-3px) }
+}
+@media (max-width: 960px) {
+  .vista { height: clamp(430px, 60svh, 60vw) }
+  .intro { width: 53%; margin-left: 0 }
+  #explorerTitle { font-size: 8.7vw }
+  .launch button { font-size: clamp(18px, 2.3vw, 22px); padding-inline: .8em }
+  #menuScreen #startBtn { padding-inline: 1.1em }
+  #missionPreview { font-size: 2.38vw }
+  #menuAnimals { width: 94% }
+  .choose { padding-top: 16px }
+}
+@media (max-width: 700px) {
+  .vista {
+    height: clamp(385px, 56svh, 101vw);
+    background-position: 61% 40%;
+    display: block;
+  }
+  .navbar { top: max(env(safe-area-inset-top), 14px); gap: 9px }
+  .navbar button { width: 43px; height: 43px }
+  #menuScreen svg { width: 21px; height: 21px }
+  .wordmark { font-size: 22px }
+  .intro { position: static; width: 100%; margin: 0; padding: 0 }
+  #explorerTitle {
+    position: absolute;
+    top: 26%;
+    left: 3%;
+    font-size: 10.5vw;
+    line-height: 1.06;
+    -webkit-text-stroke-width: .13em;
+  }
+  #missionPreview {
+    font-size: clamp(16px, 4.7vw, 22px);
+    position: absolute;
+    bottom: 24%;
+    left: 0;
+    right: 0;
+    margin: 0;
+    color: white;
+    text-shadow: 0 2px 3px #182c06, 0 0 8px #183e0b;
+  }
+  .launch { position: absolute; inset: auto 0 7.5%; gap: 3vw }
+  .launch button, #menuScreen #startBtn { font-size: clamp(16px, 4.9vw, 22px); width: 43%; padding: .77em 0 }
+  #menuAnimals { grid-template-columns: repeat(3, 1fr); row-gap: 16px; max-width: 475px }
+  .choose { padding-top: 13px }
+  .choose::before { inset: -4vw -8% auto; height: 8vw }
+  .choose h2 { font-size: clamp(22px, 5.8vw, 28px); margin-bottom: 15px }
+  .animal-chip { font-size: 18px; gap: 9px }
+  .portrait { width: clamp(70px, min(23.5vw, 11.6svh), 118px); padding: 3px }
+  .active .portrait { box-shadow: 0 0 0 3px #ffbc14, 0 6px 0 #e89d2c, 0 10px 14px #72490c22 }
+  .active .portrait::after { border-width: 2px; font-size: 16px }
+}
+
+/* Portrait tablets have room for large, easy-to-reach photos. */
+@media (min-width: 701px) and (max-aspect-ratio: 1/1) {
+  .vista { height: clamp(48vw, 51svh, 68vw); background-position: 60% 38% }
+  .choose { padding-top: 12px }
+  #menuAnimals { width: min(78%, 810px); grid-template-columns: repeat(3, 1fr); row-gap: 22px }
+  .portrait { width: clamp(104px, 14svh, 184px) }
+  .animal-chip { font-size: 24px }
+}
+@media (max-width: 700px) and (min-aspect-ratio: 3/5) {
+  .vista { height: max(66vw, 355px); background-position: 59% 40% }
+  #explorerTitle { font-size: 9.6vw }
+  #missionPreview { bottom: 26% }
+}
+@media (max-width: 700px) and (max-aspect-ratio: 3/5) and (min-height: 750px) {
+  .vista { height: min(52svh, 110vw); background-position: 63% 40% }
+  .choose { padding-top: 2.4svh }
+  #menuAnimals { row-gap: 2.5svh }
+  .portrait { width: min(26vw, 12.5svh) }
+  .choose h2 { margin-bottom: 2.4svh; font-size: 6.4vw }
+  .animal-chip { font-size: 20px; gap: 11px }
+}
+
+/* In the field */
+body:not([data-screen="menu"]) {
+  background: linear-gradient(#e7f6f7b8, #fff9e9e0), var(--scene, url("assets/meadow.webp")) center / cover fixed;
+}
+body:not([data-screen="menu"]) .app {
+  display: grid;
+  align-content: center;
+  padding: max(14px, env(safe-area-inset-top)) 3vw max(14px, env(safe-area-inset-bottom));
+}
+.shell { min-width: 0 }
+#gameScreen, #cameraScreen {
+  margin: auto;
+  gap: 14px;
+  max-width: 840px;
+}
+.animal-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  width: 100%;
+  gap: 4px;
+  padding-block: 6px;
+}
+.animal-tabs .portrait { width: clamp(42px, 7vw, 70px); padding: 3px }
+.animal-tabs .animal-chip { font-size: 18px; gap: 9px }
+.animal-tabs .active .portrait { box-shadow: 0 0 0 3px #ffb31e, 0 6px 0 #e79b2e }
+.animal-tabs .active .portrait::after { font-size: .8em; border-width: 2px }
+.badge, .mission-board, .mini-btn, .small-btn, .tip, .survival-mission, .mission-name, .mission-label {
+  font: 400 20px/1.25 var(--display);
+  color: var(--forest);
+  background: #fffdf6;
+  box-shadow: var(--lift);
+  border: 0;
+}
+.mission-label, .mission-name { box-shadow: none; background: transparent }
+.mission-board { background: #ffdf7c }
+.mission-board::before { display: none }
+.survival-mission { text-align: left; font-size: 19px; background: #fff8de }
+.survival-mission .mission-tag { color: #805009; background: #ffe29e; font-size: 16px }
+.tip { font-size: 17px; color: #344f46; max-height: none }
+.mini-btn, .small-btn { min-height: 44px; font-size: 17px }
+.mini-btn.active, #retryBtn, #cameraConsentAcceptBtn, #settingsCloseBtn, #cameraStartBtn {
+  color: #fff;
+  background: #098753;
+  box-shadow: 0 4px 0 #005939;
+}
+.status-pill { background: transparent; box-shadow: none; border: 0; font-size: 13px }
+.canvas-frame { border: 6px solid white; box-shadow: 0 10px 32px #14462a29; flex: none }
+#gameCanvas, #cameraCanvas { cursor: crosshair }
+.result-card, .modal-card {
+  background: var(--butter);
+  border: 4px solid white;
+  color: var(--forest);
+  max-height: 93dvh;
+  overflow-y: auto;
+}
+.title, .modal-card h2, .result-card h2, .score-pill, .eye-card h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-shadow: none;
+}
+.title { color: var(--green); font-size: clamp(36px, 5vw, 60px) }
+.eye-book { overflow: visible; padding: 0; flex-shrink: 0 }
+.eye-card h3 { display: flex; gap: 12px; align-items: center; font-size: 24px }
+.eye-card img { width: 66px; border-radius: 50% }
+summary { margin-top: 12px; cursor: pointer; font-weight: bold; color: var(--green) }
+.result-card .result-actions { order: -1; margin-top: 0 }
+.setting-row small { color: #475e66 }
+body:has(.modal-backdrop:not(.hidden)) { overflow: hidden }
+@media (min-width: 990px) and (min-aspect-ratio: 6/5) {
+  #gameScreen, #cameraScreen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(320px, 29vw, 395px);
+    max-width: min(1330px, 119dvh + 375px);
+    column-gap: clamp(22px, 2.6vw, 52px);
+    row-gap: clamp(12px, 2vh, 25px);
+    grid-template-rows: 1fr auto auto auto 1fr;
+  }
+  #cameraScreen { grid-template-rows: 1fr auto auto 1fr }
+  .canvas-frame { grid-column: 1; grid-row: 1 / -1 }
+  .hud, .camera-topline { align-self: end }
+  .hud { grid-template-columns: 1fr 1fr }
+  .mission-board { grid-row: 2; grid-column: span 2; font-size: 24px }
+  .animal-tabs { grid-template-columns: repeat(3, 1fr); row-gap: 16px }
+  .animal-tabs .portrait { width: clamp(50px, 8.6dvh, 84px) }
+  .control-bar { align-self: start; gap: 10px }
+  .camera-topline .badge { font-size: 17px }
+  .result-actions { margin: 0; gap: 8px }
+  .small-btn { padding: 8px 13px }
+}
+@media (max-width: 989px), (max-aspect-ratio: 6/5) {
+  #gameScreen, #cameraScreen { max-width: min(800px, max(73svh, 500px)); gap: 11px }
+  .animal-tabs .animal-chip { font-size: clamp(14px, 3.5vw, 18px) }
+  .animal-tabs .portrait { width: clamp(39px, 12.5vw, 74px); padding: 2px }
+  .animal-tabs .active .portrait::after { font-size: 11px }
+  .control-bar { display: grid; grid-template-columns: repeat(3, 1fr); row-gap: 10px }
+  .control-bar .status-pill { grid-column: 1/-1; justify-self: center; min-height: 22px; padding: 0 }
+  .mini-btn { padding: 6px 3px; font-size: clamp(14px, 3.7vw, 18px) }
+  .badge, .mission-label, .mission-name { font-size: clamp(16px, 4.6vw, 20px) }
+  .mission-board, .badge { padding: 5px; gap: 4px }
+  .survival-mission { display: flex; justify-content: center; font-size: 16px; gap: 8px }
+  .survival-mission .mission-tag { white-space: nowrap; font-size: 14px }
+  .tip { font-size: 16px }
+  .hud { grid-template-columns: 21% 1fr 21% }
+  .canvas-frame { border-width: 4px }
+}
+@media (min-width: 600px) and (max-height: 570px) and (orientation: landscape) {
+  #gameScreen, #cameraScreen {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 39%;
+    max-width: 100%;
+    gap: 6px 15px;
+  }
+  .canvas-frame { grid-row: 1 / span 7; grid-column: 1; max-width: 124dvh; justify-self: center }
+  .animal-tabs { grid-template-columns: repeat(6, 1fr) }
+  .animal-tabs .portrait { width: min(5vw, 44px) }
+  .animal-tabs .animal-chip { font-size: 13px }
+  .tip, .survival-mission, .mini-btn, .badge, .mission-label { font-size: 14px; min-height: 0 }
+  .mini-btn, .small-btn { min-height: 38px }
+  .status-pill { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
+
+@media (max-width: 700px) and (max-height: 740px) {
+  .vista { height: max(325px, 52svh) }
+  .navbar { top: 10px }
+  .choose { padding-top: 7px }
+  #menuAnimals { row-gap: 10px }
+  .portrait { width: min(22vw, 11svh) }
+  .animal-chip { font-size: 16px }
+  #gameScreen { gap: 7px }
+  .tip { font-size: 14px }
+  .status-pill { display: none }
+}
+@media (max-width: 360px) {
+  .modal-backdrop { padding: 8px }
+  .modal-card { padding: 11px }
+  .setting-row { flex-wrap: wrap }
+  .setting-row > div { flex: 1 1 120px }
+}
+.mini-btn:disabled { color: #52675d; background: #ebeee9; box-shadow: none; cursor: default }
+@media (min-width: 600px) and (max-height: 540px) and (orientation: landscape) {
+  .vista { height: max(258px, 64svh); min-height: 0; background-position: 52% 33%; display: grid }
+  .intro { position: relative; margin: 28px 0 0 1%; width: 51%; padding-bottom: 30px }
+  #explorerTitle, #missionPreview, .launch { position: static }
+  #missionPreview { color: var(--forest); text-shadow: 0 1px 3px white }
+  .launch { gap: 10px }
+  .launch button, #menuScreen #startBtn { padding: .6em .95em; width: auto; font-size: 16px }
+  #menuAnimals { grid-template-columns: repeat(6, 1fr); max-width: 940px; width: 93% }
+  .navbar { top: 8px }
+  .wordmark { font-size: 18px }
+  .navbar button { width: 44px; height: 44px }
+  #explorerTitle { font-size: min(6.7vw, 12.4svh) }
+  #missionPreview { margin: 8px 0 11px; font-size: 16px }
+  .launch button { font-size: 16px }
+  .choose { padding-top: 0; padding-bottom: 6px }
+  .choose h2 { font-size: 20px; margin-bottom: 9px }
+  .portrait { width: min(15svh, 68px); padding: 2px }
+  .active .portrait { box-shadow: 0 0 0 3px #ffbc14, 0 5px 0 #e89d2c }
+  .active .portrait::after { font-size: 12px; border-width: 2px }
+  .animal-chip { font-size: 15px }
+}
+
+/* Camera: keep the explanation visible, including after transient notices fade. */
+#cameraScreen .camera-topline {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 6px;
+  font: 400 21px/1.2 var(--display);
+}
+#cameraSource { margin-inline: auto; font-weight: 400 }
+#cameraScreen .mini-btn { min-height: 44px; padding: 6px 12px; white-space: nowrap }
+#cameraMuteBtn { min-width: 44px }
+.field-note, .camera-tools { width: 100% }
+.field-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: var(--butter);
+  box-shadow: var(--lift);
+  border-radius: 21px;
+  font: 400 17px/1.4 var(--display);
+}
+#cameraAnimalBadge { display: block; font-size: 1.15em; color: var(--green); font-weight: 400 }
+#cameraScienceNote { color: #36493a }
+#experimentBtn, #closeExperiment {
+  background: #087b50;
+  color: white;
+  box-shadow: 0 4px 0 #005939;
+}
+#experimentBtn:disabled { opacity: .6 }
+.camera-tools { align-self: start }
+#cameraStatus { font-size: 14px; font-weight: 700; padding: 0 4px 8px; text-align: center }
+#cameraScreen .camera-bottom-controls { display: flex; flex-wrap: nowrap; gap: 7px }
+#cameraScreen .camera-bottom-controls button { flex: 1; font-size: clamp(14px, 3.8vw, 17px); padding-inline: 3px }
+#cameraStopBtn { color: #9c3622 }
+#cameraScreen #cameraAiBtn.active { color: white; background: #4848a2; box-shadow: 0 4px 0 #26265b }
+#experiment .modal-card { max-width: 460px; text-align: center; font: 400 20px/1.4 var(--display) }
+.experiment-intro { display: flex; text-align: left; gap: 14px; align-items: center }
+#experimentPhoto { border-radius: 50%; box-shadow: var(--lift) }
+#experimentTitle { margin: 6px 0 0; font-size: 1.15em; line-height: 1.3; color: var(--forest) }
+#experimentTopic { color: var(--green); font-size: .8em; font-weight: 400 }
+#answers { display: grid; gap: 14px; margin: 24px auto }
+#answers button { font-size: 1em; white-space: normal; background: #ffdf7c; border-radius: 18px }
+#discovery { margin-block: 18px }
+#feedback { color: #016246; font-weight: 400 }
+#experiment p { font-size: .95em; color: var(--forest); text-align: left }
+#experiment #tryIt { padding: 12px; background: white; border-radius: 15px }
+#closeExperiment { padding-inline: 24px }
+@media (max-width: 420px), (min-width: 990px) and (max-width: 1300px) {
+  #cameraScreen .camera-topline { font-size: 18px }
+  #cameraScreen .mini-btn { padding-inline: 8px; font-size: 15px }
+  .field-note { font-size: 16px; padding: 10px 12px }
+  #cameraScreen .camera-bottom-controls button { font-size: 14px }
+}
+@media (min-width: 600px) and (max-height: 570px) and (orientation: landscape) {
+  #cameraScreen .camera-topline, #cameraScreen .mini-btn { font-size: 14px }
+  #cameraScreen .mini-btn { padding: 4px; min-height: 40px }
+  .field-note { font-size: 14px; padding: 6px 8px; gap: 6px }
+  #cameraScreen .camera-bottom-controls { flex-wrap: wrap; gap: 5px }
+  #cameraScreen .camera-bottom-controls button { min-width: 65px; font-size: 13px }
+}
+body.large-text .field-note, body.large-text #experiment .modal-card { font-size: 1.28rem }
+
+/* Keep the selected animal clear of the title, including narrow phone crops. */
+#menuScreen #albumBtn {
+  width: auto;
+  gap: 8px;
+  padding-inline: 18px;
+  font-size: clamp(16px, 1.4vw, 21px);
+}
+#stampCount { color: #a84a00 }
+body:not([data-scene="dog"]) .vista {
+  background-image: linear-gradient(90deg, #fff8 0%, #fff3 37%, transparent 56%), var(--scene);
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #menuScreen #albumBtn { padding-inline: 12px; gap: 5px }
+  .navbar { width: 94%; gap: 7px }
+  body:not([data-scene="dog"]) .vista {
+    background-position: 56% 40%;
+    background-image: linear-gradient(transparent 54%, #00271477 80%, #00271433), var(--scene);
+  }
+  body[data-scene="human"] .vista { background-position: 65% 38% }
+  body[data-scene="snake"] .vista { background-position: 54% 38% }
+}
+@media (max-width: 359px) and (max-height: 600px) {
+  .vista { height: 308px }
+  .choose { padding-bottom: max(12px, env(safe-area-inset-bottom)) }
+  #missionPreview { bottom: 26% }
+}
+@media (max-width: 359px) {
+  .wordmark { font-size: 18px }
+  #menuScreen #albumBtn { padding-inline: 9px; font-size: 15px }
+}
+
+/* Photo album */
+#resultScreen .result-card {
+  width: min(100%, 1080px);
+  max-height: none;
+  overflow: visible;
+  padding: clamp(10px, 2vw, 24px);
+  gap: 18px;
+}
+.album-cover {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: #fbe9ab url("assets/scene-team.webp") center 40% / cover;
+  border-radius: 23px;
+  height: clamp(180px, 28vw, 302px);
+  padding-right: 58%;
+  gap: 12px;
+}
+#albumTitle {
+  max-width: 6em;
+  font-size: clamp(28px, 4.4vw, 54px);
+  color: var(--forest);
+  -webkit-text-stroke: .13em white;
+  paint-order: stroke fill;
+  line-height: 1.1;
+  transform: rotate(-3deg);
+}
+.score-pill {
+  padding: 6px 18px;
+  font-size: clamp(23px, 3vw, 34px);
+  background: #ffdf7c;
+  color: #663405;
+  box-shadow: 0 4px #d2841a;
+}
+.result-card .result-actions { order: 0; margin: 0; gap: 12px }
+.result-actions .small-btn { min-width: min(34vw, 145px); font-size: 19px }
+.album-heading { font: 400 17px/1.35 var(--display); color: #496356 }
+.album-heading h2 { color: var(--forest); font-size: clamp(25px, 3vw, 34px); margin: 0 0 3px }
+.eye-book { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; align-items: start }
+.eye-card { padding: 8px 8px 12px; background: white; box-shadow: var(--lift) }
+.postcard { position: relative }
+.eye-card .postcard-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.28;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: center 34%;
+  background: #eff8ed;
+}
+.sticker {
+  position: absolute;
+  inset: auto auto 10% 6%;
+  display: grid;
+  place-items: center;
+  width: 24%;
+  aspect-ratio: 1;
+  background: #fffaf1df;
+  border-radius: 50%;
+  border: 2px dashed #625947;
+}
+.sticker img { width: 82%; filter: grayscale(1); opacity: .55 }
+.sticker.collected {
+  background: #fff7c1;
+  box-shadow: 0 3px 0 #97622355, 0 5px 10px #2223;
+  border: 3px solid white;
+  transform: rotate(-9deg);
+}
+.collected img { opacity: 1; filter: drop-shadow(0 2px 2px #6637044a) }
+.collected::after {
+  content: '✓';
+  position: absolute;
+  right: -6%;
+  bottom: -4%;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid white;
+  color: white;
+  text-align: center;
+  font: bold 14px/21px system-ui;
+  width: 21px;
+}
+.eye-card h3 { justify-content: space-between; margin: 8px 8px 4px; color: var(--forest) }
+.eye-card button {
+  font: 400 17px/1 var(--display);
+  min-height: 44px;
+  padding: 8px 14px;
+  color: #09583a;
+  background: #e1f6e9;
+  border: 0;
+  border-radius: 24px;
+}
+.eye-card p, .eye-card details { padding-inline: 9px }
+.eye-card p { line-height: 1.5 }
+.eye-card details p { padding: 0 }
+@media (min-width: 621px) {
+  .eye-card { display: flex; flex-direction: column; height: 100% }
+  .eye-card details { margin-top: auto }
+}
+.eye-card summary { padding-block: 10px; margin-top: 4px }
+.parent-question-box { margin: 4px auto; line-height: 1.55 }
+@media (max-width: 940px) {
+  .eye-book { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media (max-width: 620px) {
+  .eye-book { grid-template-columns: minmax(0,1fr) }
+  .album-cover { background-position: 65% 40%; padding-right: 62%; height: clamp(139px, 43vw, 234px); gap: 6px }
+  #albumTitle { font-size: 6.4vw }
+  .score-pill { padding: 4px 12px }
+  .result-actions .small-btn { font-size: 17px; padding-inline: 10px }
+  .eye-card .postcard-photo { aspect-ratio: 2.16 }
+}
