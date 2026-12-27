@@ -107,37 +107,6 @@
       gap: 8px;
     }
 
-    .science-note {
-      width: min(100%, 840px);
-      padding: 7px 12px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.56);
-      border: 1px solid rgba(255,255,255,0.7);
-      color: #607d8b;
-      text-align: center;
-      font-size: clamp(0.78rem, 2.3vw, 0.95rem);
-      line-height: 1.35;
-      box-shadow: 0 8px 18px rgba(80,70,40,0.08);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      transition: opacity 360ms ease, max-height 360ms ease, padding 360ms ease, margin 360ms ease, border-width 360ms ease;
-      max-height: 160px;
-      overflow: hidden;
-    }
-
-    .science-note.auto-hide-note.note-dismissed,
-    .tip.auto-hide-note.note-dismissed {
-      opacity: 0;
-      max-height: 0;
-      min-height: 0;
-      padding-top: 0;
-      padding-bottom: 0;
-      margin-top: -10px;
-      margin-bottom: 0;
-      border-width: 0;
-      pointer-events: none;
-    }
-
     .camera-video {
       display: none;
     }
@@ -603,7 +572,6 @@
     }
 
     body.large-text .tip,
-    body.large-text .science-note,
     body.large-text .privacy-box,
     body.large-text .eye-card p,
     body.large-text .animal-chip,
@@ -665,7 +633,7 @@
           </div>
         </div>
         <div class="choose">
-          <h2 id="chooseTitle">누구의 눈으로 볼까?</h2>
+          <h2 id="chooseTitle">어떤 감각으로 찾아볼까?</h2>
           <div id="menuAnimals" role="group" aria-labelledby="chooseTitle"></div>
         </div>
       </section>
@@ -701,32 +669,35 @@
 
       <section id="cameraScreen" class="screen hidden">
         <div class="camera-topline">
-          <div class="badge">📷 라이브 동물 눈</div>
-          <div class="badge" id="cameraAnimalBadge">👦 사람</div>
+          <button id="cameraHomeTopBtn" class="mini-btn" type="button">‹ 처음</button>
+          <strong id="cameraSource">카메라 탐험</strong>
+          <button id="cameraMuteBtn" class="mini-btn" type="button">소리</button>
+          <button id="settingsCameraBtn" class="mini-btn" type="button" aria-label="보호자 설정">⚙ 설정</button>
         </div>
-        <div id="cameraAnimalTabs" class="animal-tabs" aria-label="카메라 동물 시야 선택"></div>
+        <div id="cameraAnimalTabs" class="animal-tabs" role="group" aria-label="카메라 감각 선택"></div>
         <div class="canvas-frame">
-          <canvas id="cameraCanvas" width="800" height="600" role="img" aria-label="카메라 화면에 동물 시각 필터가 적용된 라이브 화면"></canvas>
+          <canvas id="cameraCanvas" width="800" height="600" role="img" aria-label="동물의 감각을 표현한 카메라 화면"></canvas>
           <video id="cameraVideo" class="camera-video" playsinline autoplay muted></video>
         </div>
-        <div id="cameraStatus" class="tip auto-hide-note">카메라 권한을 허용하면 실제 주변 장면에 동물 시야 필터를 씌워 볼 수 있어요.</div>
-        <div id="cameraScienceNote" class="science-note auto-hide-note">※ 카메라 모드는 교육용 시뮬레이션입니다. 휴대폰 카메라는 실제 자외선이나 적외선 열을 직접 보여주지 못합니다. AI 의사 열화상은 사람·개·고양이를 최대 3개까지 따뜻한 색으로 보여주는 실험 기능입니다.</div>
-        <div id="cameraPrimaryActions" class="result-actions">
-          <button id="cameraStartBtn" class="small-btn" type="button">카메라 시작</button>
-          <button id="cameraDemoBtn" class="small-btn" type="button">샘플 장면 보기</button>
-          <button id="cameraStopBtn" class="small-btn" type="button">카메라 끄기</button>
-          <button id="cameraMenuBtn" class="small-btn" type="button">처음 화면</button>
+        <div class="field-note">
+          <div>
+            <strong id="cameraAnimalBadge"></strong>
+            <span id="cameraScienceNote"></span>
+          </div>
+          <button type="button" id="experimentBtn" class="mini-btn" aria-haspopup="dialog">실험하기</button>
         </div>
-        <div class="control-bar camera-bottom-controls" aria-label="카메라 조작">
-          <button id="cameraHomeTopBtn" class="mini-btn" type="button">🏠 처음</button>
-          <button id="cameraMuteBtn" class="mini-btn" type="button">🔊 소리</button>
-          <button id="cameraCompareBtn" class="mini-btn" type="button">👦 비교</button>
-          <button id="cameraAiBtn" class="mini-btn" type="button">🧪 AI 온기</button>
-          <button id="cameraFullscreenBtn" class="mini-btn" type="button">⛶ 전체화면</button>
-          <button id="settingsCameraBtn" class="mini-btn" type="button">⚙ 설정</button>
-          <span id="cameraQualityBadge" class="status-pill">⚡ Auto</span>
-          <span id="cameraFpsBadge" class="status-pill" hidden aria-hidden="true"></span>
+        <div class="camera-tools">
+          <div id="cameraStatus" role="status" hidden></div>
+          <div class="control-bar camera-bottom-controls" aria-label="카메라 조작">
+            <button id="cameraCompareBtn" class="mini-btn" type="button">사람과 비교</button>
+            <button id="cameraAiBtn" class="mini-btn" type="button" hidden>AI 온기</button>
+            <button id="cameraStartBtn" class="mini-btn" type="button">카메라 켜기</button>
+            <button id="cameraDemoBtn" class="mini-btn" type="button">샘플 보기</button>
+            <button id="cameraFullscreenBtn" class="mini-btn" type="button">전체화면</button>
+            <button id="cameraStopBtn" class="mini-btn" type="button" hidden>카메라 끄기</button>
+          </div>
         </div>
+
       </section>
 
       <section id="resultScreen" class="screen hidden">
@@ -751,10 +722,10 @@
   <div id="cameraConsentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cameraConsentTitle">
     <div class="modal-card">
       <h2 id="cameraConsentTitle">📷 카메라 안내</h2>
-      <p>이 기능은 주변 장면에 동물 눈 필터를 씌워 보는 교육용 놀이입니다.</p>
+      <p>보호자와 함께 읽어 주세요. 다른 사람을 비출 때는 먼저 허락을 받아요.</p>
       <p><strong>카메라 영상은 저장하지 않고, 서버로 보내지 않으며, 이 기기 안에서만 필터로 바뀝니다.</strong></p>
-      <p>뱀의 열화상과 벌의 UV는 실제 촬영이 아니라 과학 원리를 쉽게 보여주는 비유 표현입니다.</p>
-      <p>🧪 AI 의사 열화상은 TensorFlow.js COCO-SSD 모델로 사람·개·고양이를 최대 3개까지 찾습니다. 정확한 체온 측정이 아니며, 필요한 모델 파일은 처음 사용할 때 인터넷으로 불러옵니다.</p>
+      <p>뱀의 온기와 벌의 자외선 무늬는 놀이 효과예요. 카메라로 온도나 자외선을 측정할 수 없어요.</p>
+      <p>선택 기능인 AI 온기는 사람·개·고양이로 보이는 곳을 최대 세 곳까지 표시해요. 잘못 찾거나 놓칠 수 있어요. 처음 켜면 인터넷에서 모델을 받아요.</p>
       <div class="modal-actions">
         <button id="cameraConsentAcceptBtn" class="small-btn" type="button">동의하고 시작</button>
         <button id="cameraConsentDemoBtn" class="small-btn" type="button">카메라 없이 샘플 보기</button>
@@ -762,6 +733,26 @@
       </div>
     </div>
   </div>
+
+  <div id="experiment" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="experimentTitle">
+    <div class="modal-card">
+      <div class="experiment-intro">
+        <img id="experimentPhoto" width="76" height="76" alt="" />
+        <div><strong id="experimentTopic"></strong><h2 id="experimentTitle"></h2></div>
+      </div>
+      <div id="answers">
+        <button type="button" class="small-btn"></button>
+        <button type="button" class="small-btn"></button>
+      </div>
+      <div id="discovery" hidden>
+        <strong id="feedback"></strong>
+        <p id="why"></p>
+        <p id="tryIt"></p>
+      </div>
+      <button id="closeExperiment" type="button" class="mini-btn">돌아가기</button>
+    </div>
+  </div>
+
 
   <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-card">
@@ -776,7 +767,7 @@
         <div class="setting-row"><div>효과 줄이기<small>파티클과 움직임 효과를 줄여 눈의 피로와 발열을 낮춥니다.</small></div><button id="motionSwitch" class="switch" type="button" aria-label="효과 줄이기 전환"></button></div>
         <div class="setting-row"><div>큰 글씨<small>설명과 버튼 글자를 조금 더 크게 표시합니다.</small></div><button id="largeTextSwitch" class="switch" type="button" aria-label="큰 글씨 전환"></button></div>
         <div class="setting-row"><div>렌더링 품질<small>Auto는 기기 속도를 보며 자동으로 가볍게 조절합니다.</small></div><select id="qualitySelect" class="select-control" aria-label="렌더링 품질"><option value="auto">Auto</option><option value="high">부드럽게</option><option value="medium">균형 모드</option><option value="low">절전 모드</option><option value="safe">가볍게</option></select></div>
-        <div class="setting-row"><div>AI 의사 열화상<small>카메라 뱀 모드에서 사람·개·고양이를 따뜻한 온기로 표현합니다. 실제 체온 측정은 아닙니다.</small></div><button id="aiSwitch" class="switch" type="button" aria-label="AI 의사 열화상 전환"></button></div>
+        <div class="setting-row"><div>AI 온기<small id="aiNotice" role="status">사람·개·고양이로 보이는 곳을 표시해요.</small></div><button id="aiSwitch" class="switch" type="button" aria-label="AI 의사 열화상 전환"></button></div>
       </div>
       <div class="privacy-box"><strong>개인정보:</strong> 로그인 없음, 위치 정보 사용 없음, 광고 추적 없음, 카메라 영상 저장·전송 없음. AI 실험 모드는 외부 모델을 내려받지만, 카메라 프레임을 서버로 보내지 않고 브라우저 안에서만 사람·개·고양이를 추론합니다.</div>
       <div class="modal-actions">
@@ -785,6 +776,7 @@
     </div>
   </div>
 
+  <script src="warm-tracker.js"></script>
   <script>
     (() => {
       'use strict';
@@ -810,8 +802,6 @@
       const QUALITY_ORDER = ['high', 'medium', 'low', 'safe'];
       const AI_W = 320;
       const AI_H = 240;
-      const AI_TARGET_CLASSES = new Set(['person', 'dog', 'cat']);
-      const AI_CLASS_KO = { person: '사람', dog: '개', cat: '고양이' };
       const TFJS_URL = 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js';
       const COCO_SSD_URL = 'https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js';
 
@@ -837,10 +827,10 @@
       const ANIMALS = {
         human: {
           id: 'human', emoji: '👦', name: '사람', target: 'sandwich',
-          short: '사람 눈은 색과 모양을 균형 있게 보아요.',
+          short: '밝은 곳에서 우리 눈은 여러 색을 구별할 수 있어요.',
           kid: '사람 눈은 오늘의 기준 화면이에요.',
           guide: '사람 눈으로 샌드위치를 찾아 보자! 색과 모양을 그대로 볼 수 있어.',
-          truth: '사람은 세 종류의 원뿔세포가 있어 색 차이를 비교적 세밀하게 구분해요.',
+          truth: '보통 사람은 밝은 곳에서 세 종류의 원뿔세포로 색을 구별해요.',
           app: '게임에서는 사람 모드를 기준 화면으로 두고, 다른 동물 모드와 비교할 수 있게 했어요.',
           survival: '다양한 색과 모양을 구분하는 능력은 익은 열매, 도구, 표정 같은 단서를 읽는 데 도움을 줘요.',
           caution: '사람 눈이 기준이지만, 모든 생물이 사람처럼 보는 것은 아니에요.',
@@ -851,9 +841,9 @@
           id: 'dog', emoji: '🐶', name: '강아지', target: 'ball',
           short: '강아지는 빨강과 초록을 비슷하게 보고 냄새 단서를 잘 써요.',
           kid: '강아지는 색보다 냄새와 움직임 단서를 많이 써요.',
-          guide: '강아지 눈으로 공을 찾아 보자! 빨강과 초록은 비슷하게 보이고, 냄새 점들이 길을 알려 줄 거야.',
-          truth: '강아지는 사람보다 색 구분이 단순한 이색형 색각에 가까워 빨강·초록 차이가 약해요.',
-          app: '적록색 차이를 줄이는 색각 매트릭스를 적용하고, 공 주변에는 냄새 단서처럼 움직이는 입자를 추가했어요.',
+          guide: '강아지처럼 공을 찾아보자! 냄새를 상상할 수 있게 반짝이는 점으로 표시했어.',
+          truth: '강아지는 색을 구별하는 원뿔세포가 두 종류라서 빨강과 초록을 구별하기 어려워요.',
+          app: '공 주변의 반짝이는 자국은 강아지가 냄새로 공을 찾는 과정을 상상하도록 넣은 힌트예요.',
           survival: '개는 눈만 쓰지 않아요. 후각, 청각, 움직임 감지가 함께 작동해서 먹이와 장난감을 찾아요.',
           caution: '개가 세상을 흑백으로만 보는 것은 아니에요. 파랑·노랑 계열은 구분할 수 있어요.',
           mission: '반짝이는 자국을 따라 공을 톡 눌러요.',
@@ -863,9 +853,9 @@
           id: 'snake', emoji: '🐍', name: '뱀', target: 'mouse',
           short: '어떤 뱀은 얼굴에 있는 작은 구멍으로 열을 느껴요.',
           kid: '따뜻한 생쥐가 더 잘 보이는 비유 화면이에요.',
-          guide: '뱀 모드야! 생쥐처럼 따뜻한 동물은 밝게 보이고, 개구리나 물은 더 차갑게 보일 거야.',
+          guide: '뱀처럼 온기를 찾아보자! 이번 놀이에서는 생쥐가 주변보다 따뜻해서 밝게 표시돼.',
           truth: '모든 뱀이 열화상을 보는 것은 아니고, 일부 뱀은 피트 기관으로 적외선 열 차이를 감지해요.',
-          app: '게임 모드는 픽셀 밝기가 아니라 생쥐·개구리·물·땅에 가상의 체온 값을 부여한 온도 지도를 사용해요. AI 실험 모드는 카메라에서 사람·개·고양이를 따뜻하게 칠해요.',
+          app: '게임은 물건마다 온기를 미리 정해 뒀어요. 기본 카메라는 사진의 밝기를 색으로 바꾸고, AI는 사람이나 동물로 짐작한 곳을 밝게 칠해요.',
           survival: '어두운 곳에서도 따뜻한 먹이를 찾는 데 유리하지만, 실제 감각은 고해상도 열화상 카메라처럼 선명하지 않아요.',
           caution: '모든 뱀이 열을 감지하는 것은 아니며, 카메라 모드의 열화상은 실제 적외선 촬영이나 체온 측정이 아니에요.',
           mission: '차가운 배경 속에서 따뜻한 생쥐를 찾아요.',
@@ -875,10 +865,10 @@
           id: 'bee', emoji: '🐝', name: '벌', target: 'flower',
           short: '벌은 우리 눈에 보이지 않는 자외선 무늬를 볼 수 있어요.',
           kid: '벌은 꽃 가운데로 가는 숨은 길을 잘 찾아요.',
-          guide: '벌 눈으로 꽃을 찾아 보자! 꽃 가운데의 숨은 길잡이 무늬가 보라빛으로 강해질 거야.',
+          guide: '꿀벌처럼 꽃을 찾아보자! 힌트로 꽃을 보라색으로 칠해 두었어.',
           truth: '벌의 겹눈에는 작은 낱눈이 많이 있어요. 꽃의 자외선 무늬도 볼 수 있어요.',
-          app: '화면은 실제 자외선을 낼 수 없어서 UV 반사 지도를 보라색 교육 색으로 약속해 보여줘요.',
-          survival: '꽃의 UV 넥타 가이드는 벌이 꿀과 꽃가루가 있는 중심으로 빠르게 가도록 도와요.',
+          app: '놀이에서는 꽃을 보라색으로 표시하고, 작은 낱눈을 떠올릴 수 있게 격자를 그렸어요.',
+          survival: '어떤 꽃의 자외선 무늬는 벌이 꿀을 찾는 길잡이가 돼요.',
           caution: '일반 화면은 진짜 자외선을 보여주지 못해요. 보라색은 교육용 약속 색이에요.',
           mission: '보라색으로 빛나는 꽃을 톡 눌러요.',
           parentQuestion: '벌은 왜 꽃 가운데의 숨은 무늬를 잘 찾을 수 있을까요?'
@@ -889,7 +879,7 @@
           kid: '밝은 그림보다 촉촉한 흙과 진동 단서를 따라가요.',
           guide: '지렁이 모드야! 파란 동그라미가 퍼져 나오는 가운데를 톡 눌러 봐.',
           truth: '지렁이는 사람처럼 이미지를 보는 눈이 없지만, 빛 변화와 땅의 진동, 습한 환경 단서를 감지해요.',
-          app: '전체 화면을 어둡게 하고 촉촉한 낙엽 위치에서 레이더 파동을 퍼뜨려 비시각 감각을 비유했어요.',
+          app: '낙엽을 찾는 힌트로 동그라미를 그렸어요. 실제 낙엽이 지렁이에게 진동 신호를 보내는 건 아니에요.',
           survival: '밝고 건조한 곳은 위험할 수 있어요. 지렁이는 어둡고 촉촉한 흙 속 유기물을 먹으며 살아가요.',
           caution: '지렁이가 귀로 소리를 듣는다는 뜻은 아니에요. 이 앱의 파동은 진동·습기·빛 단서를 비유한 표현이에요.',
           mission: '동그란 파동의 한가운데를 톡 눌러요.',
@@ -901,7 +891,7 @@
           kid: '물속에서 위를 보면 둥근 창처럼 휘어 보여요.',
           guide: '물고기 눈으로 개구리를 찾아 보자! 둥근 창 안은 휘고 가장자리는 반짝일 거야.',
           truth: '스넬의 창은 물고기 눈만의 렌즈 효과가 아니라 공기와 물 경계에서 빛이 굴절되며 생기는 현상이에요.',
-          app: '가운데 둥근 영역은 굴절되어 압축되고, 바깥 영역은 전반사처럼 어둡게 반사되도록 만들었어요.',
+          app: '둥근 창에 물 위 풍경을 모아 보이도록 만들었어요. 가장자리의 물결은 놀이 효과예요.',
           survival: '물속 동물은 수면 위 그림자와 움직임을 읽어 먹이와 위험을 파악할 수 있어요.',
           caution: '스넬의 창은 물고기 눈 자체가 아니라 물과 공기 경계에서 생기는 굴절 효과예요.',
           mission: '둥근 창 안에 있는 개구리를 톡 눌러요.',
@@ -911,11 +901,11 @@
 
       const animalOrder = ['dog', 'bee', 'fish', 'snake', 'worm', 'human'];
       const hints = {
-        dog: '강아지처럼 냄새를 따라 공을 찾아봐!',
-        bee: '벌처럼 보라색 무늬를 따라 꽃을 찾아봐!',
+        dog: '강아지처럼 냄새 힌트로 공을 찾아봐!',
+        bee: '꿀벌처럼 꽃을 찾아봐! 보라색이 힌트야.',
         fish: '물고기처럼 둥근 창 속 개구리를 찾아봐!',
-        snake: '뱀처럼 따뜻한 생쥐를 찾아봐!',
-        worm: '지렁이처럼 진동을 따라 낙엽을 찾아봐!',
+        snake: '뱀처럼 온기로 생쥐를 찾아봐!',
+        worm: '지렁이처럼 땅의 떨림을 느껴 봐!',
         human: '우리 눈으로 샌드위치를 찾아봐!'
       };
 
@@ -943,7 +933,8 @@
         menuBtn: document.getElementById('menuBtn'),
         cameraStartBtn: document.getElementById('cameraStartBtn'),
         cameraStopBtn: document.getElementById('cameraStopBtn'),
-        cameraMenuBtn: document.getElementById('cameraMenuBtn'),
+        experiment: document.getElementById('experiment'),
+        cameraSource: document.getElementById('cameraSource'),
         cameraDemoBtn: document.getElementById('cameraDemoBtn'),
         cameraHomeTopBtn: document.getElementById('cameraHomeTopBtn'),
         cameraMuteBtn: document.getElementById('cameraMuteBtn'),
@@ -951,8 +942,6 @@
         cameraAiBtn: document.getElementById('cameraAiBtn'),
         cameraFullscreenBtn: document.getElementById('cameraFullscreenBtn'),
         settingsCameraBtn: document.getElementById('settingsCameraBtn'),
-        cameraQualityBadge: document.getElementById('cameraQualityBadge'),
-        cameraFpsBadge: document.getElementById('cameraFpsBadge'),
         timerBadge: document.getElementById('timerBadge'),
         scoreBadge: document.getElementById('scoreBadge'),
         tipText: document.getElementById('tipText'),
@@ -967,7 +956,7 @@
         cameraVideo: document.getElementById('cameraVideo'),
         cameraStatus: document.getElementById('cameraStatus'),
         cameraScienceNote: document.getElementById('cameraScienceNote'),
-        cameraPrimaryActions: document.getElementById('cameraPrimaryActions'),
+        aiNotice: document.getElementById('aiNotice'),
         cameraAnimalBadge: document.getElementById('cameraAnimalBadge'),
         liveStatus: document.getElementById('liveStatus'),
         menuSound: document.getElementById('menuSound'),
@@ -1051,14 +1040,12 @@
         ai: {
           model: null,
           loading: false,
-          loaded: false,
+          session: 0,
           error: null,
           loadPromise: null,
           running: false,
-          lastRun: 0,
-          lastResultTime: 0,
-          results: [],
-          smooth: []
+          lastRun: -Infinity,
+          tracker: new WarmTracker(AI_W, AI_H, W / AI_W)
         }
       };
 
@@ -1100,9 +1087,8 @@
         else if (settings.quality === 'auto') qText = '⚡ 자동 조절';
         else qText = `⚡ ${qualityKo[key] || profile.label}`;
         if (dom.qualityBadge) dom.qualityBadge.textContent = qText;
-        if (dom.cameraQualityBadge) dom.cameraQualityBadge.textContent = qText;
         // FPS는 개발자에게는 useful하지만 아이/보호자에게는 의미가 적어 기본 화면에서는 숨깁니다.
-        [dom.fpsBadge, dom.cameraFpsBadge].forEach(el => {
+        [dom.fpsBadge].forEach(el => {
           if (!el) return;
           el.textContent = '';
           el.hidden = true;
@@ -1228,7 +1214,8 @@
         const label = muted ? '🔇 소리 꺼짐' : '🔊 소리';
         [dom.muteBtn, dom.cameraMuteBtn].forEach(btn => {
           if (!btn) return;
-          btn.textContent = label;
+          btn.textContent = btn === dom.cameraMuteBtn ? (muted ? '🔇' : '🔊') : label;
+          btn.setAttribute('aria-label', muted ? '소리 켜기' : '소리 끄기');
           btn.classList.toggle('active', muted);
         });
       }
@@ -1295,97 +1282,108 @@
       }
 
       function aiThermalActive() {
-        return !!settings.aiThermal && state.mode === 'camera' && state.animal === 'snake';
+        return settings.aiThermal && state.mode === 'camera' && state.animal === 'snake'
+          && !!cameraStream && !state.cameraDemo;
       }
 
       function updateAIButtons() {
-        const label = settings.aiThermal ? '🧪 온기 켜짐' : '🧪 AI 온기';
-        if (dom.cameraAiBtn) {
-          dom.cameraAiBtn.textContent = label;
-          dom.cameraAiBtn.classList.toggle('active', !!settings.aiThermal);
-          dom.cameraAiBtn.setAttribute('aria-pressed', settings.aiThermal ? 'true' : 'false');
-        }
-        if (dom.aiSwitch) {
-          dom.aiSwitch.classList.toggle('on', !!settings.aiThermal);
-          dom.aiSwitch.setAttribute('aria-pressed', settings.aiThermal ? 'true' : 'false');
+        const active = aiThermalActive();
+        dom.cameraAiBtn.textContent = active ? (state.ai.loading ? '준비 중…' : '온기 끄기') : 'AI 온기';
+        dom.cameraAiBtn.classList.toggle('active', active);
+        dom.cameraAiBtn.setAttribute('aria-pressed', String(active));
+        dom.aiSwitch.classList.toggle('on', settings.aiThermal);
+        dom.aiSwitch.setAttribute('aria-pressed', String(settings.aiThermal));
+        dom.aiNotice.textContent = state.ai.loading && settings.aiThermal ? 'AI를 준비하고 있어요.'
+          : state.ai.error ? 'AI 연결을 확인하고 다시 켜 주세요.'
+          : '카메라에서 사람·개·고양이로 보이는 곳을 최대 세 곳까지 표시해요. 체온은 측정하지 않아요.';
+        if (state.mode === 'camera') {
+          dom.cameraScienceNote.textContent = active
+            ? 'AI가 찾은 자리에 색을 칠해요. 실제 온도는 알 수 없어요.'
+            : experiments[state.animal].note;
         }
       }
 
-      async function toggleAIThermal() {
-        settings.aiThermal = !settings.aiThermal;
+      function toggleAIThermal(event) {
+        const shortcut = event.currentTarget === dom.cameraAiBtn && state.animal !== 'snake';
+        settings.aiThermal = shortcut || !settings.aiThermal;
         saveSettings();
+        resetDetection();
+        if (shortcut) setAnimal('snake', false);
         updateAIButtons();
-        if (settings.aiThermal) {
-          if (state.mode === 'camera' && state.animal !== 'snake') setAnimal('snake', true);
-          updateCameraStatus('AI 온기 모드를 준비하고 있어요. 사람·개·고양이를 조심스럽게 찾아요.');
-          await ensureAIModel();
-        } else {
-          state.ai.results = [];
-          state.ai.smooth = [];
-          updateCameraStatus('AI 온기 모드를 껐어요. 기본 뱀 의사 열화상으로 돌아갑니다.');
-        }
+        updateCameraStatus();
+        if (settings.aiThermal && (aiThermalActive() || state.mode !== 'camera')) ensureAIModel();
       }
 
+      // The shared loadPromise serializes attempts. Never reuse a failed script element.
       function loadExternalScript(src) {
         return new Promise((resolve, reject) => {
-          const already = document.querySelector(`script[data-ai-src="${src}"]`);
-          if (already) {
-            if (already.dataset.loaded === 'true') resolve();
-            else {
-              already.addEventListener('load', resolve, { once: true });
-              already.addEventListener('error', () => reject(new Error(`스크립트를 불러오지 못했어요: ${src}`)), { once: true });
-            }
-            return;
-          }
           const script = document.createElement('script');
+          const timer = setTimeout(failed, 18000);
+          function failed() {
+            clearTimeout(timer);
+            script.remove();
+            reject(new Error('AI 파일을 불러오지 못했어요.'));
+          }
           script.src = src;
-          script.async = true;
-          script.defer = true;
-          script.dataset.aiSrc = src;
-          script.addEventListener('load', () => { script.dataset.loaded = 'true'; resolve(); }, { once: true });
-          script.addEventListener('error', () => reject(new Error(`스크립트를 불러오지 못했어요: ${src}`)), { once: true });
+          script.onload = () => { clearTimeout(timer); resolve(); };
+          script.onerror = failed;
           document.head.appendChild(script);
         });
       }
 
+      async function loadDetector() {
+        if (!window.tf) await loadExternalScript(TFJS_URL);
+        if (!window.cocoSsd) await loadExternalScript(COCO_SSD_URL);
+        let webgl = false;
+        try { webgl = await window.tf.setBackend('webgl'); } catch { /* CPU fallback */ }
+        if (!webgl) await window.tf.setBackend('cpu');
+        await window.tf.ready();
+        const model = window.cocoSsd.load({ base: 'lite_mobilenet_v2' });
+        let timer;
+        try {
+          return await Promise.race([model, new Promise((_, reject) => {
+            timer = setTimeout(() => {
+              model.then(late => late.dispose(), () => {});
+              reject(new Error('AI 준비 시간이 초과됐어요.'));
+            }, 30000);
+          })]);
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
       async function ensureAIModel() {
-        if (state.ai.model) return true;
-        if (state.ai.loading && state.ai.loadPromise) return state.ai.loadPromise;
-        state.ai.loading = true;
-        state.ai.error = null;
+        const ai = state.ai;
+        if (ai.model) return true;
+        if (ai.loading) return ai.loadPromise;
+        ai.loading = true;
+        ai.error = null;
         updateAIButtons();
-        updateCameraStatus('AI 온기 모델을 불러오는 중이에요. 처음 한 번은 인터넷 연결이 필요할 수 있어요.');
-        state.ai.loadPromise = (async () => {
+        if (aiThermalActive()) updateCameraStatus('AI를 준비하고 있어요.');
+        ai.loadPromise = (async () => {
           try {
-            await loadExternalScript(TFJS_URL);
-            await loadExternalScript(COCO_SSD_URL);
-            if (!window.tf || !window.cocoSsd) throw new Error('TensorFlow.js 또는 COCO-SSD가 준비되지 않았어요.');
-            try {
-              if (window.tf.setBackend) await window.tf.setBackend('webgl');
-            } catch (_) {
-              try { if (window.tf.setBackend) await window.tf.setBackend('cpu'); } catch (__) {}
-            }
-            if (window.tf.ready) await window.tf.ready();
-            state.ai.model = await window.cocoSsd.load({ base: 'lite_mobilenet_v2' });
-            state.ai.loaded = true;
-            state.ai.loading = false;
-            state.ai.error = null;
-            updateCameraStatus('AI 모델 준비 완료! 뱀 모드에서 사람·개·고양이의 온기를 최대 3개까지 보여줘요.');
-            setLive('AI 온기 모델이 준비됐어요.');
+            ai.model = await loadDetector();
+            if (aiThermalActive()) updateCameraStatus();
+            if (settings.aiThermal) setLive('AI 온기 모델이 준비됐어요.');
             return true;
           } catch (err) {
-            state.ai.loading = false;
-            state.ai.loaded = false;
-            state.ai.error = err && err.message ? err.message : 'AI 모델을 불러오지 못했어요.';
-            settings.aiThermal = false;
-            saveSettings();
-            updateAIButtons();
-            updateCameraStatus(`AI 모델을 불러오지 못했어요. 기본 필터로 계속합니다. ${state.ai.error}`);
+            const notifyCamera = aiThermalActive();
+            resetDetection();
+            if (settings.aiThermal) {
+              ai.error = err.message;
+              settings.aiThermal = false;
+              saveSettings();
+              if (notifyCamera) updateCameraStatus('연결을 확인하고 AI 온기를 다시 눌러 주세요.');
+            }
             return false;
+          } finally {
+            ai.loading = false;
+            updateAIButtons();
           }
         })();
-        return state.ai.loadPromise;
+        return ai.loadPromise;
       }
+
 
       function aiIntervalMs() {
         const key = currentQualityKey();
@@ -1395,180 +1393,46 @@
         return 420;                       // 가장 가벼운 모드
       }
 
-      function pushWarmSource(list, label, x, y, w, h, score = 0.7, source = label) {
-        const px = clamp(x, -40, W + 40);
-        const py = clamp(y, -40, H + 40);
-        const pw = clamp(w, 8, W + 80);
-        const ph = clamp(h, 8, H + 80);
-        if (px + pw < 0 || py + ph < 0 || px > W || py > H) return;
-        list.push({
-          label,
-          source,
-          score: clamp(score, 0.35, 1),
-          x: px,
-          y: py,
-          w: pw,
-          h: ph,
-          seen: performance.now()
-        });
+      function resetDetection() {
+        const ai = state.ai;
+        ai.session++;
+        ai.tracker.clear();
+        ai.error = null;
+        ai.lastRun = -Infinity;
       }
 
-      function predictionToWarmSources(prediction, sx, sy) {
-        const out = [];
-        const label = prediction.class;
-        const score = prediction.score || 0.6;
-        const x = prediction.bbox[0] * sx;
-        const y = prediction.bbox[1] * sy;
-        const w = prediction.bbox[2] * sx;
-        const h = prediction.bbox[3] * sy;
-        if (w < 18 || h < 18) return out;
-
-        // AI 단순 베타: 전용 손/발 추정은 끄고, 모델이 직접 아는 person/dog/cat 객체만 온기로 표시합니다.
-        if (label === 'person') {
-          const pad = Math.min(34, Math.max(10, Math.sqrt(w * h) * 0.04));
-          pushWarmSource(out, 'person', x - pad, y - pad, w + pad * 2, h + pad * 2, score, 'person');
-        } else if (label === 'dog' || label === 'cat') {
-          const pad = Math.min(30, Math.max(8, Math.sqrt(w * h) * 0.05));
-          pushWarmSource(out, label, x - pad, y - pad, w + pad * 2, h + pad * 2, score, label);
-        }
-        return out;
-      }
-
-      function rectsOverlap(a, b, pad = 0) {
-        return !(
-          a.x + a.w < b.x - pad ||
-          a.x > b.x + b.w + pad ||
-          a.y + a.h < b.y - pad ||
-          a.y > b.y + b.h + pad
-        );
-      }
-
-      function isPlausibleAIPrediction(p) {
-        if (!p || !AI_TARGET_CLASSES.has(p.class) || !p.bbox) return false;
-        const score = p.score || 0;
-        const [x, y, w, h] = p.bbox;
-        const area = (w * h) / (AI_W * AI_H);
-        if (p.class === 'person') {
-          if (score < 0.52) return false;
-          if (area > 0.78 && score < 0.78) return false;
-          if (w / Math.max(1, h) > 2.4 && score < 0.78) return false;
-          return true;
-        }
-        if (p.class === 'dog' || p.class === 'cat') {
-          if (score < 0.58) return false;
-          if (area > 0.82 && score < 0.82) return false;
-          return true;
-        }
-        return false;
-      }
-
-      function consolidateWarmSources(rawSources, maxCount = 3) {
-        const ranked = rawSources.map(src => {
-          const area = (src.w * src.h) / (W * H);
-          let rankScore = src.score || 0.5;
-          if (src.label === 'person') rankScore += 0.06;
-          if (src.label === 'dog' || src.label === 'cat') rankScore += 0.08;
-          const sweet = 1 - Math.min(1, Math.abs(area - 0.04) / 0.10);
-          rankScore += sweet * 0.10;
-          return { ...src, rankScore };
-        }).sort((a, b) => b.rankScore - a.rankScore);
-
-        const chosen = [];
-        for (const src of ranked) {
-          if (chosen.length >= maxCount) break;
-          const tooClose = chosen.some(sel => rectsOverlap(sel, src, Math.min(sel.w, sel.h, src.w, src.h) * 0.22));
-          if (tooClose) continue;
-          chosen.push(src);
-        }
-        if (chosen.length < maxCount) {
-          for (const src of ranked) {
-            if (chosen.length >= maxCount) break;
-            if (chosen.includes(src)) continue;
-            chosen.push(src);
-          }
-        }
-        return chosen.map(({ rankScore, ...rest }) => rest);
-      }
-
-      function maybeRunAIDetection(time) {
-        if (!aiThermalActive()) return;
-        if (!state.ai.model) {
-          if (!state.ai.loading) ensureAIModel();
+      async function maybeRunAIDetection(time) {
+        if (!aiThermalActive() || document.hidden) return;
+        const ai = state.ai;
+        if (!ai.model) {
+          if (!ai.loading) ensureAIModel();
           return;
         }
-        if (state.cameraDemo || state.ai.running || time - state.ai.lastRun < aiIntervalMs()) return;
-        state.ai.running = true;
-        state.ai.lastRun = time;
+        if (ai.running || time - ai.lastRun < aiIntervalMs()) return;
+        ai.running = true;
+        ai.lastRun = time;
+        const session = ai.session;
         try {
           aiCtx.drawImage(baseCanvas, 0, 0, W, H, 0, 0, AI_W, AI_H);
-          state.ai.model.detect(aiCanvas, 8, 0.28).then(predictions => {
-            const sx = W / AI_W;
-            const sy = H / AI_H;
-            const usable = predictions.filter(isPlausibleAIPrediction).slice(0, 3);
-            const personBoxes = usable
-              .filter(p => p.class === 'person')
-              .map(p => ({ x: p.bbox[0], y: p.bbox[1], w: p.bbox[2], h: p.bbox[3] }));
-            const sources = [];
-            usable.forEach(p => sources.push(...predictionToWarmSources(p, sx, sy)));
-            state.ai.results = consolidateWarmSources(sources, 3);
-            state.ai.lastResultTime = performance.now();
-          }).catch(err => {
-            state.ai.error = err && err.message ? err.message : 'AI 감지 중 오류가 났어요.';
-          }).finally(() => { state.ai.running = false; });
+          const predictions = await ai.model.detect(aiCanvas, 8, 0.28);
+          if (ai.session !== session || !aiThermalActive()) return;
+          ai.error = null;
+          const now = performance.now();
+          if (now - time > 2000) {
+            ai.error = '감지 지연';
+            ai.tracker.clear();
+          } else {
+            ai.tracker.update(predictions, now);
+          }
         } catch (err) {
-          state.ai.error = err && err.message ? err.message : 'AI 감지를 시작하지 못했어요.';
-          state.ai.running = false;
+          if (ai.session !== session) return;
+          ai.tracker.clear();
+          ai.error = err?.message || '인식 오류';
+        } finally {
+          ai.running = false;
         }
       }
 
-      function updateAISmoothing(time) {
-        const targets = state.ai.results || [];
-        const usedTargets = new Set();
-        const smooth = state.ai.smooth || [];
-        smooth.forEach(s => {
-          let best = -1;
-          let bestDist = Infinity;
-          targets.forEach((t, idx) => {
-            if (usedTargets.has(idx) || t.label !== s.label || t.source !== s.source) return;
-            const sx = s.x + s.w / 2;
-            const sy = s.y + s.h / 2;
-            const tx = t.x + t.w / 2;
-            const ty = t.y + t.h / 2;
-            const dist = Math.hypot(sx - tx, sy - ty);
-            if (dist < bestDist) { bestDist = dist; best = idx; }
-          });
-          if (best >= 0 && bestDist < 260) {
-            const t = targets[best];
-            usedTargets.add(best);
-            s.tx = t.x; s.ty = t.y; s.tw = t.w; s.th = t.h;
-            s.source = t.source; s.score = t.score; s.lastSeen = time; s.targetOpacity = 1;
-          } else {
-            s.targetOpacity = 0;
-          }
-        });
-        targets.forEach((t, idx) => {
-          if (usedTargets.has(idx)) return;
-          smooth.push({
-            label: t.label,
-            source: t.source,
-            x: t.x, y: t.y, w: t.w, h: t.h,
-            tx: t.x, ty: t.y, tw: t.w, th: t.h,
-            score: t.score,
-            opacity: 0,
-            targetOpacity: 1,
-            lastSeen: time
-          });
-        });
-        smooth.forEach(s => {
-          const a = settings.reducedMotion ? 0.45 : 0.22;
-          s.x += (s.tx - s.x) * a;
-          s.y += (s.ty - s.y) * a;
-          s.w += (s.tw - s.w) * a;
-          s.h += (s.th - s.h) * a;
-          s.opacity += ((s.targetOpacity || 0) - s.opacity) * 0.18;
-        });
-        state.ai.smooth = smooth.filter(s => s.opacity > 0.04 || time - s.lastSeen < 900);
-      }
 
       function togglePause() {
         if (state.mode !== 'playing') return;
@@ -1589,7 +1453,7 @@
         const label = active ? '↙ 화면복귀' : '⛶ 전체화면';
         [dom.gameFullscreenBtn, dom.cameraFullscreenBtn].forEach(btn => {
           if (!btn) return;
-          btn.textContent = label;
+          btn.textContent = btn === dom.cameraFullscreenBtn ? (active ? '화면 복귀' : '전체화면') : label;
           btn.classList.toggle('active', active);
           btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
@@ -1901,8 +1765,7 @@
         outCtx.drawImage(baseCanvas, 0, 0);
         outCtx.restore();
 
-        updateAISmoothing(time);
-        const detections = state.ai.smooth || [];
+        const detections = state.ai.tracker.frame(time, settings.reducedMotion);
         outCtx.save();
         outCtx.globalCompositeOperation = 'screen';
         detections.forEach(det => {
@@ -1937,9 +1800,9 @@
 
         let badge = '🐍 사람·개·고양이의 온기를 찾아요';
         if (state.ai.loading) badge = 'AI 온기 모델을 준비하고 있어요…';
-        else if (state.ai.error) badge = 'AI 온기 감지가 어려워요. 기본 필터로 볼 수 있어요';
-        else if (!state.ai.model) badge = 'AI 온기 준비 전: 배경은 차갑게 보여요';
-        else if (detections.length) badge = '🐍 따뜻한 온기 발견!';
+        else if (state.ai.error) badge = '잠시 쉬었다가 다시 찾고 있어요';
+        else if (!state.ai.model) badge = 'AI 온기를 준비하고 있어요';
+        else if (detections.length) badge = 'AI가 찾은 자리 · 온도 측정 아님';
         else badge = '사람이나 강아지, 고양이를 카메라에 비춰 보세요';
         drawCameraBadge(outCtx, badge);
       }
@@ -2105,22 +1968,18 @@
           outCtx.drawImage(baseCanvas, 0, 0);
         } else if (state.animal === 'dog') {
           applyDogFilter(outCtx);
-          if (camera) drawCameraBadge(outCtx, '냄새는 실제 카메라에 없어서 색각만 비교해요');
         } else if (state.animal === 'snake') {
-          if (camera && settings.aiThermal) {
+          if (camera && aiThermalActive()) {
             applyAISnakeThermalFilter(outCtx, time);
           } else {
             if (!camera) drawTemperatureWorld(heatCtx);
             applySnakeFilter(outCtx, !camera);
-            if (camera) drawCameraBadge(outCtx, '의사 열화상: 실제 적외선 열 카메라가 아니에요');
           }
         } else if (state.animal === 'bee') {
           if (!camera) drawUVWorld(uvCtx);
           applyBeeFilter(outCtx, !camera);
-          if (camera) drawCameraBadge(outCtx, 'UV 비유: 화면의 보라색은 약속 색이에요');
         } else if (state.animal === 'fish') {
           applyFishFilter(time, outCtx);
-          if (camera) drawCameraBadge(outCtx, '스넬의 창 비유: 수면 굴절을 흉내 냈어요');
         } else if (state.animal === 'worm') {
           if (camera) drawCameraWormView(time, outCtx);
           else drawWormView(time, outCtx);
@@ -2229,9 +2088,9 @@
           return;
         }
         const ready = state.cameraDemo ? drawCameraDemoToBase(time) : drawCameraFrameToBase();
-        if (ready) maybeRunAIDetection(time);
+        if (ready && aiThermalActive()) maybeRunAIDetection(time);
         if (!ready) {
-          drawCameraPlaceholder(cameraCtx, '카메라 시작 또는 샘플 장면을 선택해 주세요');
+          drawCameraPlaceholder(cameraCtx, '카메라 켜기 또는 샘플 보기를 눌러요');
         } else if (state.compare && state.animal !== 'human') {
           renderAnimalView(filteredCtx, time, { camera: true });
           drawComparison(cameraCtx, filteredCanvas, `${ANIMALS[state.animal].emoji} ${ANIMALS[state.animal].name} 필터`);
@@ -2258,7 +2117,8 @@
         const d = img.data;
         const cell = currentQuality().motionCell;
         const smallW = Math.floor(W / cell), smallH = Math.floor(H / cell);
-        if (!prevMotionGray || prevMotionGray.length !== smallW * smallH) prevMotionGray = new Uint8Array(smallW * smallH);
+        const firstFrame = !prevMotionGray || prevMotionGray.length !== smallW * smallH;
+        if (firstFrame) prevMotionGray = new Uint8Array(smallW * smallH);
         let sum = 0, sx = 0, sy = 0;
         for (let gy = 0; gy < smallH; gy++) {
           for (let gx = 0; gx < smallW; gx++) {
@@ -2267,7 +2127,7 @@
             const p = gy * smallW + gx;
             const diff = Math.abs(l - prevMotionGray[p]);
             prevMotionGray[p] = l;
-            if (diff > 18) {
+            if (!firstFrame && diff > 18) {
               sum += diff;
               sx += gx * cell * diff;
               sy += gy * cell * diff;
@@ -2307,7 +2167,6 @@
           }
         });
         outCtx.restore();
-        drawCameraBadge(outCtx, '지렁이 비유: 움직임·진동이 있는 곳에 파동이 생겨요');
       }
 
       function updatePhysics(dt) {
@@ -2649,6 +2508,12 @@
       }
 
       function setAnimal(id, announce) {
+        if (state.animal !== id) {
+          resetDetection();
+          prevMotionGray = null;
+          state.motionPulse = null;
+          state.manualRipples = [];
+        }
         state.animal = id;
         updateCompareButtons();
         state.explored.add(id);
@@ -2661,14 +2526,16 @@
         dom.missionPreview.textContent = hints[id];
         dom.tipText.textContent = animal.short;
         if (dom.survivalMissionText) dom.survivalMissionText.textContent = animal.mission || animal.short;
-        setLive(`${animal.name} 시야를 선택했어요. ${animal.short}`);
-        if (dom.cameraAnimalBadge) dom.cameraAnimalBadge.textContent = animal.name;
+        setLive(`${animal.name} 감각을 선택했어요. ${animal.short}`);
+        dom.cameraAnimalBadge.textContent = animal.name + '의 감각';
+        updateAIButtons();
         updateCameraStatus();
         if (aiThermalActive()) ensureAIModel();
         renderMission();
         if (state.mode === 'playing') spawnRound();
         if (announce) {
-          speak(state.mode === 'menu' ? hints[id] : animal.guide);
+          speak(state.mode === 'menu' ? hints[id] : state.mode === 'camera'
+            ? animal.name + '. ' + dom.cameraScienceNote.textContent : animal.guide);
           if (id === 'worm') pingSound();
         }
       }
@@ -2687,32 +2554,103 @@
         });
       }
 
-      function scheduleCameraInfoHide(delay = 10000) {
-        [dom.cameraStatus, dom.cameraScienceNote].forEach(el => {
-          if (el) el.classList.remove('note-dismissed');
+      const experiments = {
+        human: {
+          note: '카메라로 본 색과 모양을 다른 동물과 비교해 봐요.',
+          question: '보통 사람은 밝은 곳에서 몇 종류의 원뿔세포로 색을 구별할까?',
+          options: ['두 종류', '세 종류'], answer: 1,
+          why: '보통 세 종류의 원뿔세포가 빛에 다르게 반응해요. 사람마다 색을 구별하는 방식이 조금씩 다를 수 있어요.',
+          task: '색이 다른 물건을 두 개 찾아요. 강아지 사진을 누르면 색이 어떻게 달라질까요?'
+        },
+        dog: {
+          note: '빨강과 초록을 구별하기 어려운 모습을 흉내 냈어요.',
+          question: '강아지가 구별하기 더 쉬운 두 색은?',
+          options: ['파랑과 노랑', '빨강과 초록'], answer: 0,
+          why: '강아지 눈에는 색을 구별하는 원뿔세포가 두 종류 있어요. 흑백으로만 보지는 않아요.',
+          task: '사람과 비교를 켜고, 어떤 색이 비슷해지고 어떤 색이 여전히 다른지 찾아봐요.',
+          sample: '사람과 비교를 켜고 공의 파랑과 노랑, 꽃과 풀의 색을 살펴봐요.'
+        },
+        snake: {
+          note: '카메라의 밝기를 색으로 바꿨어요. 온도는 잴 수 없어요.',
+          question: '어떤 뱀은 어디로 주변과 먹이의 온기 차이를 느낄까?',
+          options: ['혀끝', '얼굴의 작은 구멍'], answer: 1,
+          why: '일부 뱀의 얼굴에는 피트 기관이 있어요. 주변과 물체에서 나오는 적외선의 차이를 느껴요.',
+          task: '밝은 종이와 어두운 종이를 비춰 봐요. 온도를 재지 않아도 화면 색은 달라져요.',
+          sample: '밥과 개구리의 밝기를 비교해 봐요. 샘플의 색은 사진의 밝기로 정해요.',
+          ai: '동의한 어른이 화면에 들어왔다 나가면 밝은 자리가 어떻게 달라질까요? AI가 놓칠 수도 있어요.'
+        },
+        bee: {
+          note: '보라색과 격자는 놀이 표시예요. 실제 자외선은 찍히지 않아요.',
+          question: '꿀벌이 어떤 꽃에서 찾을 수 있는 숨은 무늬는?',
+          options: ['자외선 무늬', '적외선 무늬'], answer: 0,
+          why: '꿀벌은 자외선을 느낄 수 있어요. 작은 낱눈이 모은 정보를 합쳐 보죠. 실제로 눈앞에 격자 선이 생기진 않아요.',
+          task: '파란 물건을 비춰 봐요. 보라색으로 바뀌어도 그 물건에서 자외선을 찾았다는 뜻은 아니에요.',
+          sample: '사람과 비교를 켜고 공의 파란 줄을 찾아요. 샘플에서는 파란 줄도 보라색으로 바뀔 수 있어요.'
+        },
+        worm: {
+          note: '화면 밝기가 달라지거나 손으로 톡 누르면 파동이 생겨요.',
+          question: '눈이 없는 지렁이도 느낄 수 있는 건?',
+          options: ['꽃잎의 색깔', '빛과 땅의 떨림'], answer: 1,
+          why: '지렁이는 피부로 빛을 느끼고 땅이 떨리면 반응해요. 동그라미는 떨림을 상상하는 놀이 표시예요.',
+          task: '화면의 왼쪽과 오른쪽을 차례로 톡 눌러요. 파동이 어디에서 시작하나요?'
+        },
+        fish: {
+          note: '물속에서 수면을 올려다볼 때 생기는 둥근 창을 흉내 냈어요.',
+          question: '물속에서 올려다보면 왜 하늘이 둥근 창에 모여 보일까?',
+          options: ['수면에서 빛이 꺾여서', '물고기의 눈이 둥글어서'], answer: 0,
+          why: '빛이 공기에서 물로 들어갈 때 꺾여요. 이 현상을 스넬의 창이라고 해요. 사람도 물속에서 볼 수 있어요.',
+          task: '곧은 선을 화면 가운데에 두고 가장자리 쪽으로 옮겨 봐요. 어디에서 더 휘어 보일까요?',
+          sample: '사람과 비교를 켜고 개구리와 공을 찾아요. 둥근 창의 가장자리에서는 모양이 어떻게 달라지나요?'
+        }
+      };
+
+      function openExperiment() {
+        const lesson = experiments[state.animal];
+        const buttons = dom.experiment.querySelectorAll('#answers button');
+        const close = document.getElementById('closeExperiment');
+        const answers = document.getElementById('answers');
+        const discovery = document.getElementById('discovery');
+        document.getElementById('experimentPhoto').src = dom.cameraAnimalTabs.querySelector('.active img').src;
+        document.getElementById('experimentTopic').textContent = ANIMALS[state.animal].name + ' · 먼저 맞혀 봐요';
+        document.getElementById('experimentTitle').textContent = lesson.question;
+        answers.hidden = false;
+        discovery.hidden = true;
+        close.textContent = '돌아가기';
+        buttons.forEach((button, i) => {
+          button.textContent = lesson.options[i];
+          button.onclick = () => {
+            const feedback = i === lesson.answer ? '맞았어요!' : '함께 알아봐요!';
+            const task = (aiThermalActive() && lesson.ai) || (state.cameraDemo && lesson.sample) || lesson.task;
+            document.getElementById('feedback').textContent = feedback + ' ' + lesson.options[lesson.answer];
+            document.getElementById('why').textContent = lesson.why;
+            document.getElementById('tryIt').textContent = task;
+            answers.hidden = true;
+            discovery.hidden = false;
+            close.textContent = '직접 관찰하기';
+            close.focus();
+            speak(feedback + ' ' + lesson.why + ' ' + task);
+          };
         });
-        clearTimeout(cameraInfoTimer);
-        cameraInfoTimer = window.setTimeout(() => {
-          if (state.mode !== 'camera') return;
-          [dom.cameraStatus, dom.cameraScienceNote].forEach(el => {
-            if (el) el.classList.add('note-dismissed');
-          });
-        }, delay);
+        showDialog(dom.experiment);
+        speak(lesson.question + ' ' + lesson.options.join(', '));
       }
 
-      function clearCameraInfoTimer() {
-        clearTimeout(cameraInfoTimer);
-        cameraInfoTimer = null;
-        [dom.cameraStatus, dom.cameraScienceNote].forEach(el => {
-          if (el) el.classList.remove('note-dismissed');
-        });
+      function closeExperiment() {
+        window.speechSynthesis?.cancel();
+        hideDialog(dom.experiment);
       }
+
 
       function updateCameraPrimaryActions() {
-        if (!dom.cameraPrimaryActions) return;
-        const liveCamera = !!cameraStream && !state.cameraDemo;
-        dom.cameraPrimaryActions.classList.toggle('hidden', liveCamera);
-        dom.cameraPrimaryActions.setAttribute('aria-hidden', liveCamera ? 'true' : 'false');
+        const live = !!cameraStream && !state.cameraDemo;
+        dom.cameraSource.textContent = live ? '카메라 탐험' : state.cameraDemo ? '샘플 탐험' : '카메라 준비';
+        dom.cameraStartBtn.hidden = live;
+        dom.cameraDemoBtn.hidden = live || state.cameraDemo;
+        dom.cameraAiBtn.hidden = !live;
+        dom.cameraStopBtn.hidden = !live;
+        dom.cameraCompareBtn.hidden = !live && !state.cameraDemo;
+        document.getElementById('experimentBtn').disabled = !live && !state.cameraDemo;
+        updateAIButtons();
       }
 
       function showScreen(which) {
@@ -2722,8 +2660,7 @@
         dom.gameScreen.classList.toggle('hidden', which !== 'game');
         dom.cameraScreen.classList.toggle('hidden', which !== 'camera');
         dom.resultScreen.classList.toggle('hidden', which !== 'result');
-        if (which === 'camera') scheduleCameraInfoHide();
-        else clearCameraInfoTimer();
+        updateCameraStatus();
         updateCameraPrimaryActions();
       }
 
@@ -2799,8 +2736,6 @@
         state.mode = 'menu';
         state.paused = false;
         state.cameraDemo = false;
-        state.ai.results = [];
-        state.ai.smooth = [];
         clearInterval(timerId);
         cancelAnimationFrame(rafId);
         dom.cameraConsentModal.classList.add('hidden');
@@ -2811,19 +2746,10 @@
       }
 
       function updateCameraStatus(message) {
-        if (!dom.cameraStatus) return;
-        if (message) {
-          dom.cameraStatus.classList.remove('note-dismissed');
-          dom.cameraStatus.textContent = message;
-          if (state.mode === 'camera' && (cameraStream || state.cameraDemo)) scheduleCameraInfoHide();
-          return;
-        }
-        const a = ANIMALS[state.animal];
-        if (state.mode === 'camera') {
-          dom.cameraStatus.classList.remove('note-dismissed');
-          dom.cameraStatus.textContent = `${a.emoji} ${a.name} 필터: ${a.short}`;
-          if (cameraStream || state.cameraDemo) scheduleCameraInfoHide();
-        }
+        clearTimeout(cameraInfoTimer);
+        dom.cameraStatus.hidden = !message || state.mode !== 'camera';
+        dom.cameraStatus.textContent = message || '';
+        if (message) cameraInfoTimer = setTimeout(() => { dom.cameraStatus.hidden = true; }, 6500);
       }
 
       async function startCameraMode() {
@@ -2835,13 +2761,11 @@
         state.lastFrame = 0;
         state.manualRipples = [];
         state.motionPulse = null;
-        state.ai.results = [];
-        state.ai.smooth = [];
         prevMotionGray = null;
         resetPerf();
         showScreen('camera');
         setAnimal(state.animal, false);
-        drawCameraPlaceholder(cameraCtx, '카메라 시작 또는 샘플 장면을 선택해 주세요');
+        drawCameraPlaceholder(cameraCtx, '카메라 켜기 또는 샘플 보기를 눌러요');
         if (settings.cameraConsent) {
           await startCamera();
         } else {
@@ -2851,7 +2775,7 @@
 
       function openCameraConsent() {
         showDialog(dom.cameraConsentModal);
-        updateCameraStatus('카메라를 켜기 전에 보호자 안내를 확인해 주세요.');
+        updateCameraStatus('보호자와 함께 카메라 안내를 읽어 주세요.');
       }
 
       function closeCameraConsent() {
@@ -2878,13 +2802,11 @@
         return `카메라를 열 수 없어요: ${name}. 권한, HTTPS 배포, 다른 앱의 카메라 사용 여부를 확인해 주세요.`;
       }
 
-      function startCameraDemo(message = '카메라 없이 샘플 장면에 동물 눈 필터를 씌워 볼 수 있어요.') {
+      function startCameraDemo(message = '') {
         stopCamera(false);
         state.cameraDemo = true;
-        prevMotionGray = null;
         updateCameraPrimaryActions();
         updateCameraStatus(message);
-        scheduleCameraInfoHide(10000);
         cancelAnimationFrame(rafId);
         rafId = requestAnimationFrame(renderCameraFrame);
       }
@@ -2920,12 +2842,17 @@
             return;
           }
           cameraStream = stream;
+          stream.getVideoTracks()[0]?.addEventListener('ended', () => {
+            if (cameraStream !== stream) return;
+            stopCamera();
+            drawCameraPlaceholder(cameraCtx, '카메라가 꺼졌어요');
+            updateCameraStatus('다시 켜거나 샘플을 골라 주세요.');
+          });
           dom.cameraVideo.srcObject = stream;
           await dom.cameraVideo.play();
           if (request !== cameraRequest) return;
           updateCameraPrimaryActions();
           updateCameraStatus();
-          scheduleCameraInfoHide(10000);
           cancelAnimationFrame(rafId);
           rafId = requestAnimationFrame(renderCameraFrame);
           speak('라이브 동물 눈 모드야. 주변을 비추고 동물 버튼을 눌러 보자.');
@@ -2939,6 +2866,10 @@
 
       function stopCamera(cancelFrame = true) {
         cameraRequest++;
+        resetDetection();
+        prevMotionGray = null;
+        state.motionPulse = null;
+        state.manualRipples = [];
         if (cancelFrame) state.cameraDemo = false;
         if (cameraStream) {
           cameraStream.getTracks().forEach(track => track.stop());
@@ -2950,12 +2881,13 @@
       }
 
       function handleCameraPointer(ev) {
-        if (state.mode !== 'camera') return;
+        if (state.mode !== 'camera' || state.animal !== 'worm' || (!cameraStream && !state.cameraDemo)) return;
         ev.preventDefault();
         ensureAudio();
         const rect = dom.cameraCanvas.getBoundingClientRect();
-        const x = (ev.clientX - rect.left) * W / rect.width;
+        let x = (ev.clientX - rect.left) * W / rect.width;
         const y = (ev.clientY - rect.top) * H / rect.height;
+        if (state.compare) x = (x % (W / 2)) * 2;
         state.manualRipples.push({ x, y, start: performance.now(), strength: 0.9 });
         if (state.animal === 'worm') pingSound();
       }
@@ -2998,10 +2930,12 @@
         dom.cameraDemoBtn.addEventListener('click', () => startCameraDemo());
         dom.cameraStopBtn.addEventListener('click', () => {
           stopCamera();
-          updateCameraStatus('카메라를 껐어요. 다시 시작하려면 카메라 시작을 눌러 주세요.');
+          updateCameraStatus('카메라를 껐어요. 다시 켜거나 샘플을 골라 주세요.');
           drawCameraPlaceholder(cameraCtx, '카메라가 꺼져 있어요');
         });
-        dom.cameraMenuBtn.addEventListener('click', resetToMenu);
+        document.getElementById('experimentBtn').addEventListener('click', openExperiment);
+        document.getElementById('closeExperiment').addEventListener('click', closeExperiment);
+        dom.experiment.addEventListener('click', ev => { if (ev.target === dom.experiment) closeExperiment(); });
         dom.retryBtn.addEventListener('click', startGame);
         dom.menuBtn.addEventListener('click', resetToMenu);
         dom.cameraConsentAcceptBtn.addEventListener('click', async () => {
@@ -3012,11 +2946,11 @@
         });
         dom.cameraConsentDemoBtn.addEventListener('click', () => {
           closeCameraConsent();
-          startCameraDemo('카메라 권한 없이 샘플 장면으로 동물 눈 필터를 볼 수 있어요.');
+          startCameraDemo();
         });
         dom.cameraConsentCancelBtn.addEventListener('click', () => {
           closeCameraConsent();
-          updateCameraStatus('카메라를 시작하지 않았어요. 샘플 장면 보기를 누르면 권한 없이 필터를 볼 수 있어요.');
+          updateCameraStatus('샘플 보기를 누르면 카메라 없이 실험할 수 있어요.');
         });
         dom.settingsCloseBtn.addEventListener('click', closeSettings);
         dom.soundSwitch.addEventListener('click', () => toggleSetting('sound'));
@@ -3038,10 +2972,12 @@
         dom.cameraCanvas.addEventListener('pointerdown', handleCameraPointer, { passive: false });
         document.addEventListener('keydown', ev => {
           if (ev.key !== 'Escape') return;
-          if (!dom.settingsModal.classList.contains('hidden')) closeSettings();
+          if (!dom.experiment.classList.contains('hidden')) closeExperiment();
+          else if (!dom.settingsModal.classList.contains('hidden')) closeSettings();
           else if (!dom.cameraConsentModal.classList.contains('hidden')) closeCameraConsent();
         });
         document.addEventListener('visibilitychange', () => {
+          if (document.hidden) resetDetection();
           if (document.hidden && state.mode === 'playing' && !state.paused) togglePause();
         });
         window.addEventListener('blur', () => {

@@ -356,7 +356,7 @@ body:has(.modal-backdrop:not(.hidden)) { overflow: hidden }
     row-gap: clamp(12px, 2vh, 25px);
     grid-template-rows: 1fr auto auto auto 1fr;
   }
-  #cameraScreen { grid-template-rows: 1fr repeat(4,auto) 1fr }
+  #cameraScreen { grid-template-rows: 1fr auto auto 1fr }
   .canvas-frame { grid-column: 1; grid-row: 1 / -1 }
   .hud, .camera-topline { align-self: end }
   .hud { grid-template-columns: 1fr 1fr }
@@ -442,3 +442,67 @@ body:has(.modal-backdrop:not(.hidden)) { overflow: hidden }
   .active .portrait::after { font-size: 12px; border-width: 2px }
   .animal-chip { font-size: 15px }
 }
+
+/* Camera: keep the explanation visible, including after transient notices fade. */
+#cameraScreen .camera-topline {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  gap: 6px;
+  font: 400 21px/1.2 var(--display);
+}
+#cameraSource { margin-inline: auto; font-weight: 400 }
+#cameraScreen .mini-btn { min-height: 44px; padding: 6px 12px; white-space: nowrap }
+#cameraMuteBtn { min-width: 44px }
+.field-note, .camera-tools { width: 100% }
+.field-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 16px;
+  background: var(--butter);
+  box-shadow: var(--lift);
+  border-radius: 21px;
+  font: 400 17px/1.4 var(--display);
+}
+#cameraAnimalBadge { display: block; font-size: 1.15em; color: var(--green); font-weight: 400 }
+#cameraScienceNote { color: #36493a }
+#experimentBtn, #closeExperiment {
+  background: #087b50;
+  color: white;
+  box-shadow: 0 4px 0 #005939;
+}
+#experimentBtn:disabled { opacity: .6 }
+.camera-tools { align-self: start }
+#cameraStatus { font-size: 14px; font-weight: 700; padding: 0 4px 8px; text-align: center }
+#cameraScreen .camera-bottom-controls { display: flex; flex-wrap: nowrap; gap: 7px }
+#cameraScreen .camera-bottom-controls button { flex: 1; font-size: clamp(14px, 3.8vw, 17px); padding-inline: 3px }
+#cameraStopBtn { color: #9c3622 }
+#cameraScreen #cameraAiBtn.active { color: white; background: #4848a2; box-shadow: 0 4px 0 #26265b }
+#experiment .modal-card { max-width: 460px; text-align: center; font: 400 20px/1.4 var(--display) }
+.experiment-intro { display: flex; text-align: left; gap: 14px; align-items: center }
+#experimentPhoto { border-radius: 50%; box-shadow: var(--lift) }
+#experimentTitle { margin: 6px 0 0; font-size: 1.15em; line-height: 1.3; color: var(--forest) }
+#experimentTopic { color: var(--green); font-size: .8em; font-weight: 400 }
+#answers { display: grid; gap: 14px; margin: 24px auto }
+#answers button { font-size: 1em; white-space: normal; background: #ffdf7c; border-radius: 18px }
+#discovery { margin-block: 18px }
+#feedback { color: #016246; font-weight: 400 }
+#experiment p { font-size: .95em; color: var(--forest); text-align: left }
+#experiment #tryIt { padding: 12px; background: white; border-radius: 15px }
+#closeExperiment { padding-inline: 24px }
+@media (max-width: 420px), (min-width: 990px) and (max-width: 1300px) {
+  #cameraScreen .camera-topline { font-size: 18px }
+  #cameraScreen .mini-btn { padding-inline: 8px; font-size: 15px }
+  .field-note { font-size: 16px; padding: 10px 12px }
+  #cameraScreen .camera-bottom-controls button { font-size: 14px }
+}
+@media (min-width: 600px) and (max-height: 570px) and (orientation: landscape) {
+  #cameraScreen .camera-topline, #cameraScreen .mini-btn { font-size: 14px }
+  #cameraScreen .mini-btn { padding: 4px; min-height: 40px }
+  .field-note { font-size: 14px; padding: 6px 8px; gap: 6px }
+  #cameraScreen .camera-bottom-controls { flex-wrap: wrap; gap: 5px }
+  #cameraScreen .camera-bottom-controls button { min-width: 65px; font-size: 13px }
+}
+body.large-text .field-note, body.large-text #experiment .modal-card { font-size: 1.28rem }
