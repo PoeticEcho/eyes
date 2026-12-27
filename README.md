@@ -14,7 +14,23 @@
 
 - 첫 플레이는 강아지 시점의 **느긋한 탐험**으로 시작합니다. 목표물이 천천히 움직이고 잘못 눌러도 감점과 시간 차감이 없습니다. 보호자 설정에서 끄면 기존 규칙으로 돌아갑니다.
 - 동물, 잔디밭과 물건은 이 앱을 위해 AI로 생성한 실사풍 이미지입니다. 시각 효과는 교육을 위한 비유입니다.
-- 배포할 때는 `index.html`, `explore.css`, `warm-tracker.js`, `assets/`, `favicon.png`, `og.jpg`를 함께 올립니다. `index_ai_*.html`은 이전 실험판입니다.
+- 배포할 때는 `index.html`, `explore.css`, `explorer-data.js`, `narration.js`, `warm-tracker.js`, `assets/`, `voices/`, `favicon.png`, `og.jpg`를 함께 올립니다. `index_ai_*.html`은 이전 실험판입니다.
+
+---
+
+## 모리와 몽실의 한국어 안내
+
+몽실은 첫 화면의 힌트와 퀴즈를 읽고, 모리는 찾기 미션과 관찰 활동을 안내합니다. 보호자 설정에서 **안내 목소리**를 바꾸면 현재 동물의 힌트를 미리 들을 수 있습니다. 목소리 선택과 음성 안내 켜짐 여부는 이 기기에 저장됩니다.
+
+- [태풍 실험실의 음성 엔진](https://github.com/PoeticEcho/typhoon-lab/tree/9bd3f32cbf7054b577e875f0ac49b5c9248f9021/public/tts)으로 [Supertonic 2](https://huggingface.co/onnx-community/Supertonic-TTS-2-ONNX/tree/a9fadf0385d1e972d961a35aeb4ad77225c3bc89) 음성을 미리 합성했습니다. 모리는 M1 속도 0.98, 몽실은 F1 속도 1.03입니다.
+- 앱은 필요한 MP3만 불러옵니다. 음성 모델과 합성 서버는 대사를 제작할 때만 사용합니다. 점수처럼 매번 달라지는 문장이나 재생에 실패한 안내는 브라우저의 한국어 음성 합성 기능으로 읽습니다. 기기와 브라우저에 따라 한국어 음성이 지원되지 않을 수 있습니다.
+
+### 안내 대사 수정
+
+1. `explorer-data.js`에서 화면 문구와 음성 대사를 수정합니다. 실험의 정답과 오답 안내는 실제 카메라, 샘플, AI 모드에 맞춰 나뉩니다.
+2. [태풍 실험실의 로컬 TTS 서버](https://github.com/PoeticEcho/typhoon-lab/tree/9bd3f32cbf7054b577e875f0ac49b5c9248f9021/tools/tts-api)를 실행합니다. 기본 포트는 8787이며 다른 포트를 쓰면 같은 값으로 `TTS_PORT`를 설정합니다.
+3. 이 저장소에서 `node tools/generate-voices.mjs hint-dog guide-dog`처럼 바꾼 대사 ID를 지정합니다. ID를 생략하면 전체 음성을 새로 합성합니다.
+4. `node --test`로 녹음 파일 목록과 재생 처리를 검사하고, 바꾼 MP3를 들어 본 뒤 대사와 함께 배포합니다.
 
 ---
 
@@ -188,7 +204,7 @@ http://localhost:8080
 
 ## GitHub Pages 배포 예시
 
-1. 저장소 루트에 위의 배포 파일과 `assets/` 폴더를 함께 둡니다.
+1. 저장소 루트에 위의 배포 파일과 `assets/`, `voices/` 폴더를 함께 둡니다.
 2. GitHub 저장소의 **Settings → Pages**로 이동합니다.
 3. Source를 `Deploy from a branch`로 설정합니다.
 4. Branch를 `main` / root로 선택합니다.
@@ -198,7 +214,7 @@ http://localhost:8080
 
 ## Vercel 배포 예시
 
-1. 프로젝트 폴더에 위의 배포 파일과 `assets/` 폴더를 함께 둡니다.
+1. 프로젝트 폴더에 위의 배포 파일과 `assets/`, `voices/` 폴더를 함께 둡니다.
 2. Vercel에서 새 프로젝트를 생성합니다.
 3. 별도 빌드 명령 없이 정적 사이트로 배포합니다.
 4. 배포 후 `https://...vercel.app` 주소에서 카메라 모드를 테스트합니다.
