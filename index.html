@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>🐾 나노바나나 동물 시각 탐험대 — Polish Beta</title>
+  <title>나노바나나 동물 시각 탐험대</title>
   <meta name="description" content="사람·강아지·뱀·벌·지렁이·물고기의 시각과 감각 차이를 놀이와 카메라 필터로 체험하는 어린이 과학 웹앱" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="🐾 나노바나나 동물 시각 탐험대" />
@@ -14,7 +14,10 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:image" content="https://eyes-eosin.vercel.app/og.jpg" />
-<style>
+  <link rel="preload" as="font" href="assets/jua.woff2" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="assets/meadow.webp" />
+  <meta name="theme-color" content="#fff9e9" />
+  <style>
     :root {
       --glass: rgba(255, 255, 255, 0.68);
       --glass-strong: rgba(255, 255, 255, 0.88);
@@ -44,48 +47,9 @@
       font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
       user-select: none;
       -webkit-user-select: none;
-      background:
-        radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.9) 0 6px, transparent 7px),
-        radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.8) 0 8px, transparent 9px),
-        radial-gradient(circle at 70% 82%, rgba(255, 235, 59, 0.45) 0 14px, transparent 15px),
-        linear-gradient(145deg, #fff8c9 0%, #e1f5fe 52%, #e8f5e9 100%);
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(rgba(255, 193, 7, 0.36) 2px, transparent 2px),
-        radial-gradient(rgba(76, 175, 80, 0.24) 2px, transparent 2px);
-      background-position: 0 0, 17px 18px;
-      background-size: 34px 34px;
-      opacity: 0.75;
-    }
-
-    .app {
-      position: relative;
-      z-index: 1;
-      min-height: 100vh;
-      min-height: 100dvh;
-      width: 100vw;
-      padding: clamp(8px, 2.2vw, 18px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .shell {
-      width: min(96vw, 920px);
-      height: min(100dvh, 860px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-    }
-
+    .app { min-height: 100vh; min-height: 100dvh; }
     .screen {
       width: 100%;
       display: flex;
@@ -124,39 +88,7 @@
       flex-wrap: nowrap;
     }
 
-    .title-lines {
-      display: inline-block;
-    }
-
-    .title-paw {
-      appearance: none;
-      -webkit-appearance: none;
-      border: 0;
-      background: transparent;
-      padding: 0;
-      margin: 0;
-      font: inherit;
-      line-height: 1;
-      cursor: pointer;
-      filter: drop-shadow(0 5px 0 rgba(255, 193, 7, 0.20));
-      transform: translateY(-0.04em);
-    }
-
-    .title-paw:focus-visible {
-      outline: 4px solid rgba(102, 187, 106, 0.55);
-      outline-offset: 6px;
-      border-radius: 18px;
-    }
-
-    .subtitle {
-      margin: 10px auto 0;
-      max-width: 620px;
-      font-size: clamp(1rem, 3.2vw, 1.35rem);
-      line-height: 1.45;
-      color: #546e7a;
-    }
-
-    .primary-btn, .animal-chip, .small-btn {
+    .animal-chip, .small-btn {
       border: 0;
       color: white;
       font-weight: 900;
@@ -164,29 +96,6 @@
       cursor: pointer;
       transform: translateY(0);
       transition: transform 130ms ease, filter 130ms ease, box-shadow 130ms ease;
-    }
-
-    .primary-btn {
-      margin-top: 16px;
-      padding: 15px 34px;
-      border-radius: 999px;
-      font-size: clamp(1.25rem, 4.4vw, 2rem);
-      background: linear-gradient(180deg, #ffca28, #ff9800);
-      box-shadow: 0 8px 0 #ef6c00, 0 18px 34px rgba(255, 152, 0, 0.28);
-      text-shadow: 0 2px 0 rgba(0,0,0,0.12);
-    }
-
-    .mode-actions {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .secondary-btn {
-      background: linear-gradient(180deg, #80deea, #26a69a);
-      box-shadow: 0 8px 0 #00897b, 0 18px 34px rgba(0, 137, 123, 0.22);
     }
 
     .camera-topline {
@@ -291,61 +200,9 @@
       font-weight: 900;
     }
 
-    .primary-btn:active, .animal-chip:active, .small-btn:active {
+    .small-btn:active {
       transform: translateY(4px);
       filter: saturate(1.1);
-    }
-
-    .menu-animals {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .animal-tabs {
-      display: flex;
-      flex-wrap: nowrap;
-      justify-content: flex-start;
-      gap: 6px;
-      width: min(100%, 840px);
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 2px 4px 9px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      scroll-snap-type: x proximity;
-    }
-
-    .animal-tabs::-webkit-scrollbar { display: none; }
-
-    .animal-tabs .animal-chip {
-      flex: 0 0 auto;
-      scroll-snap-align: center;
-    }
-
-    @media (min-width: 760px) {
-      .animal-tabs { justify-content: center; }
-    }
-
-    .menu-animals { margin-top: 18px; }
-
-    .animal-chip {
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: clamp(0.9rem, 2.8vw, 1.05rem);
-      white-space: nowrap;
-      color: #546e7a;
-      background: var(--glass-strong);
-      box-shadow: 0 5px 0 rgba(144, 164, 174, 0.35), var(--soft-shadow);
-      border: 2px solid rgba(255,255,255,0.85);
-    }
-
-    .animal-chip.active {
-      color: white;
-      background: linear-gradient(180deg, #66bb6a, #43a047);
-      box-shadow: 0 5px 0 #2e7d32, 0 12px 20px rgba(67, 160, 71, 0.25);
     }
 
     .hud {
@@ -563,7 +420,7 @@
       order: 10;
     }
 
-    .mini-btn, .status-pill, .version-pill {
+    .mini-btn, .status-pill {
       min-height: 38px;
       padding: 8px 12px;
       border-radius: 999px;
@@ -596,14 +453,6 @@
       min-height: 34px;
       display: inline-flex;
       align-items: center;
-    }
-
-    .version-pill {
-      display: inline-flex;
-      align-items: center;
-      margin-top: 10px;
-      color: #607d8b;
-      font-size: 0.86rem;
     }
 
     .privacy-box {
@@ -773,58 +622,51 @@
     }
 
 
-    body.fullscreen-active .app {
-      align-items: center;
-      justify-content: center;
-    }
-
-    body.fullscreen-active .shell {
-      justify-content: center;
-      height: 100dvh;
-      max-height: 100dvh;
-    }
-
-
     @media (max-width: 680px) {
-      .shell { gap: 7px; justify-content: center; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
       .hud { grid-template-columns: 78px 1fr 78px; gap: 6px; }
       .badge, .mission-board { min-height: 48px; border-radius: 18px; }
       #missionCanvas { width: 42px; height: 42px; border-radius: 14px; }
       .mission-name { display: none; }
-      .animal-tabs {
-        gap: 4px;
-        justify-content: flex-start;
-        padding: 1px 2px 7px;
-        margin-inline: -2px;
-      }
-      .animal-chip {
-        padding: 7px 9px;
-        font-size: clamp(0.74rem, 2.6vw, 0.95rem);
-        box-shadow: 0 4px 0 rgba(144, 164, 174, 0.32), var(--soft-shadow);
-      }
       .tip { min-height: 30px; padding: 7px 10px; }
       .survival-mission { grid-template-columns: 1fr; gap: 4px; padding: 8px 10px; }
       .glass-card { border-radius: 26px; }
-      .mode-actions .primary-btn { width: min(100%, 310px); }
     }
   </style>
   <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="stylesheet" href="explore.css" />
 </head>
-<body>
+<body data-screen="menu">
   <main class="app">
     <div class="shell">
-      <section id="menuScreen" class="screen">
-        <div class="glass-card">
-          <h1 class="title"><button id="settingsBtn" class="title-paw" type="button" aria-label="보호자 설정 열기">🐾</button><span class="title-lines">나노바나나<br />동물 시각 탐험대</span></h1>
-          <p class="subtitle">동물의 눈으로 세상을 보며 생존 미션을 해결하는 과학 탐험 게임이에요. 이 베타에는 사람·개·고양이를 따뜻한 온기로 표현하는 AI 의사 열화상 실험 모드가 포함되어 있어요.</p>
-          <p class="science-note">※ 이 앱은 동물의 감각을 100% 재현하는 장비가 아니라, 핵심 원리를 어린이가 이해하기 쉽게 바꿔 보여주는 교육용 시뮬레이션입니다.</p>
-          <div class="privacy-box"><strong>카메라 안전 안내:</strong> 라이브 동물 눈 모드의 카메라 영상은 저장하지 않고, 서버로 보내지 않으며, 이 기기 안에서만 필터로 바뀝니다. AI 실험 모드는 TensorFlow.js 모델을 불러와 사람·개·고양이만 이 기기 안에서 추정합니다.</div>
-          <div id="menuAnimals" class="menu-animals hidden" aria-label="동물 선택" aria-hidden="true"></div>
-          <div class="mode-actions">
-            <button id="startBtn" class="primary-btn" type="button">탐험 시작!</button>
-            <button id="cameraBtn" class="primary-btn secondary-btn" type="button">📷 라이브 동물 눈</button>
+      <section id="menuScreen" class="screen" aria-labelledby="explorerTitle">
+        <div class="vista">
+          <header class="navbar">
+            <div class="wordmark"><img src="assets/banana.webp" alt="" />나노바나나</div>
+            <button id="menuSound" type="button" aria-label="소리" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z" fill="currentColor"/><path class="on" d="M15 8q3 4 0 8m3-11q6 7 0 14"/><path class="off" d="m16 9 6 6m-6 0 6-6"/></svg>
+            </button>
+            <button id="settingsBtn" type="button" aria-label="보호자 설정">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4l.8 2.6 2 .9 2.5-1 2.1 3.6-2 2v3.8l2 2-2.1 3.6-2.5-1-2 .9L14 22h-4l-.8-2.6-2-.9-2.5 1-2.1-3.6 2-2v-3.8l-2-2 2.1-3.6 2.5 1 2-.9Z"/><circle cx="12" cy="12" r="3.2"/></svg>
+            </button>
+          </header>
+          <div class="intro">
+            <h1 id="explorerTitle">동물 시각 <span>탐험대</span></h1>
+            <p id="missionPreview"></p>
+            <div class="launch">
+              <button id="startBtn" type="button" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4q0-2 2-1l14 8q1.5 1 0 2L7 21q-2 1-2-1Z" fill="currentColor"/></svg>
+                <span>탐험 시작</span>
+              </button>
+              <button id="cameraBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+                카메라 탐험
+              </button>
+            </div>
           </div>
-          <div id="versionPill" class="version-pill">Beta</div>
+        </div>
+        <div class="choose">
+          <h2 id="chooseTitle">누구의 눈으로 볼까?</h2>
+          <div id="menuAnimals" role="group" aria-labelledby="chooseTitle"></div>
         </div>
       </section>
 
@@ -832,14 +674,14 @@
         <div class="hud">
           <div id="timerBadge" class="badge">⏳ 50초</div>
           <div class="mission-board" aria-label="미션 보드">
-            <span class="mission-label">찾아라!</span>
+            <span class="mission-label">찾아봐!</span>
             <canvas id="missionCanvas" width="96" height="96" aria-hidden="true"></canvas>
             <span id="missionName" class="mission-name">샌드위치</span>
           </div>
           <div id="scoreBadge" class="badge">⭐ 0점</div>
         </div>
         <div id="animalTabs" class="animal-tabs" aria-label="동물 시야 선택"></div>
-        <div id="survivalMission" class="survival-mission" aria-live="polite"><span class="mission-tag">오늘의 생존 미션</span><span id="survivalMissionText">동물의 감각으로 살아남는 방법을 찾아요.</span></div>
+        <div id="survivalMission" class="survival-mission" aria-live="polite"><span class="mission-tag">찾는 법</span><span id="survivalMissionText">동물의 감각으로 살아남는 방법을 찾아요.</span></div>
         <div class="canvas-frame">
           <canvas id="gameCanvas" width="800" height="600" role="img" aria-label="동물 시각 필터가 적용된 탐험 게임 화면"></canvas>
           <div id="pauseOverlay" class="pause-overlay hidden">⏸ 쉬는 중</div>
@@ -889,10 +731,10 @@
 
       <section id="resultScreen" class="screen hidden">
         <div class="glass-card result-card">
-          <h1 class="title">🔍 탐험 완료!</h1>
+          <h1 class="title">탐험 성공!</h1>
           <div id="finalScore" class="score-pill">0점</div>
-          <h2 style="margin:0;color:#2e7d32;">비밀 눈 백과사전</h2>
-          <div id="parentQuestionBox" class="parent-question-box"><strong>오늘 아이에게 물어보세요:</strong> 동물마다 세상을 다르게 보는 이유가 뭘까요?</div>
+          <h2 style="margin:0;color:#2e7d32;">나의 탐험 도감</h2>
+          <div id="parentQuestionBox" class="parent-question-box"><strong>함께 생각해 봐요!</strong> 동물마다 세상을 다르게 보는 이유가 뭘까요?</div>
           <div id="eyeBook" class="eye-book"></div>
           <div class="result-actions">
             <button id="retryBtn" class="small-btn" type="button">다시 탐험</button>
@@ -923,9 +765,11 @@
 
   <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-card">
-      <h2 id="settingsTitle">⚙ 보호자 설정</h2>
+      <h2 id="settingsTitle">보호자 설정</h2>
+      <p>동물의 감각을 놀이로 표현한 과학 체험이에요. 사진과 효과는 실제로 동물이 보는 모습과 다를 수 있어요.</p>
       <p>기기 성능, 소리, 접근성을 아이에게 맞게 조절할 수 있어요.</p>
       <div class="settings-grid">
+        <div class="setting-row"><div>느긋한 탐험<small>천천히 움직이고 틀려도 점수와 시간이 줄지 않아요.</small></div><button id="gentleSwitch" class="switch" type="button" aria-label="느긋한 탐험"></button></div>
         <div class="setting-row"><div>효과음<small>정답·오답 소리를 켜거나 끕니다.</small></div><button id="soundSwitch" class="switch" type="button" aria-label="효과음 전환"></button></div>
         <div class="setting-row"><div>음성 안내<small>한국어 TTS 안내를 켜거나 끕니다.</small></div><button id="speechSwitch" class="switch" type="button" aria-label="음성 안내 전환"></button></div>
         <div class="setting-row"><div>진동 피드백<small>지원되는 모바일 기기에서만 동작합니다.</small></div><button id="vibrationSwitch" class="switch" type="button" aria-label="진동 전환"></button></div>
@@ -945,13 +789,13 @@
     (() => {
       'use strict';
 
-      const APP_VERSION = '0.9.14-polish-beta';
       const SETTINGS_KEY = 'nanobanana-eye-settings-v098-aiwarm';
       const DEFAULT_SETTINGS = {
+        gentle: true,
         sound: true,
         speech: true,
         vibration: true,
-        reducedMotion: false,
+        reducedMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
         largeText: false,
         quality: 'auto',
         cameraConsent: false,
@@ -1012,12 +856,12 @@
           app: '적록색 차이를 줄이는 색각 매트릭스를 적용하고, 공 주변에는 냄새 단서처럼 움직이는 입자를 추가했어요.',
           survival: '개는 눈만 쓰지 않아요. 후각, 청각, 움직임 감지가 함께 작동해서 먹이와 장난감을 찾아요.',
           caution: '개가 세상을 흑백으로만 보는 것은 아니에요. 파랑·노랑 계열은 구분할 수 있어요.',
-          mission: '빨강·초록 색보다 냄새 입자와 움직임 단서를 따라 공을 찾아요.',
+          mission: '반짝이는 자국을 따라 공을 톡 눌러요.',
           parentQuestion: '강아지는 공을 찾을 때 눈 말고 어떤 감각을 함께 쓸까요?'
         },
         snake: {
           id: 'snake', emoji: '🐍', name: '뱀', target: 'mouse',
-          short: '일부 뱀은 눈이 아니라 피트 기관으로 따뜻한 먹이를 감지해요.',
+          short: '어떤 뱀은 얼굴에 있는 작은 구멍으로 열을 느껴요.',
           kid: '따뜻한 생쥐가 더 잘 보이는 비유 화면이에요.',
           guide: '뱀 모드야! 생쥐처럼 따뜻한 동물은 밝게 보이고, 개구리나 물은 더 차갑게 보일 거야.',
           truth: '모든 뱀이 열화상을 보는 것은 아니고, 일부 뱀은 피트 기관으로 적외선 열 차이를 감지해요.',
@@ -1029,43 +873,51 @@
         },
         bee: {
           id: 'bee', emoji: '🐝', name: '벌', target: 'flower',
-          short: '벌은 낱눈과 꽃의 숨은 UV 길잡이를 이용해요.',
+          short: '벌은 우리 눈에 보이지 않는 자외선 무늬를 볼 수 있어요.',
           kid: '벌은 꽃 가운데로 가는 숨은 길을 잘 찾아요.',
           guide: '벌 눈으로 꽃을 찾아 보자! 꽃 가운데의 숨은 길잡이 무늬가 보라빛으로 강해질 거야.',
-          truth: '벌은 겹눈으로 세상을 조각내어 보고, 사람에게 보이지 않는 자외선 무늬도 꽃 찾기에 활용해요.',
+          truth: '벌의 겹눈에는 작은 낱눈이 많이 있어요. 꽃의 자외선 무늬도 볼 수 있어요.',
           app: '화면은 실제 자외선을 낼 수 없어서 UV 반사 지도를 보라색 교육 색으로 약속해 보여줘요.',
           survival: '꽃의 UV 넥타 가이드는 벌이 꿀과 꽃가루가 있는 중심으로 빠르게 가도록 도와요.',
           caution: '일반 화면은 진짜 자외선을 보여주지 못해요. 보라색은 교육용 약속 색이에요.',
-          mission: '꽃의 숨은 UV 길잡이를 따라 꿀이 있는 꽃을 찾아요.',
+          mission: '보라색으로 빛나는 꽃을 톡 눌러요.',
           parentQuestion: '벌은 왜 꽃 가운데의 숨은 무늬를 잘 찾을 수 있을까요?'
         },
         worm: {
           id: 'worm', emoji: '🐛', name: '지렁이', target: 'leaf',
-          short: '지렁이는 상을 맺는 눈보다 빛, 습기, 진동 단서를 써요.',
+          short: '지렁이는 눈이 없어도 빛과 땅의 떨림을 느껴요.',
           kid: '밝은 그림보다 촉촉한 흙과 진동 단서를 따라가요.',
-          guide: '지렁이 모드야! 밝은 곳은 피하고, 촉촉한 낙엽에서 퍼지는 진동 파동을 따라가 보자.',
+          guide: '지렁이 모드야! 파란 동그라미가 퍼져 나오는 가운데를 톡 눌러 봐.',
           truth: '지렁이는 사람처럼 이미지를 보는 눈이 없지만, 빛 변화와 땅의 진동, 습한 환경 단서를 감지해요.',
           app: '전체 화면을 어둡게 하고 촉촉한 낙엽 위치에서 레이더 파동을 퍼뜨려 비시각 감각을 비유했어요.',
           survival: '밝고 건조한 곳은 위험할 수 있어요. 지렁이는 어둡고 촉촉한 흙 속 유기물을 먹으며 살아가요.',
           caution: '지렁이가 귀로 소리를 듣는다는 뜻은 아니에요. 이 앱의 파동은 진동·습기·빛 단서를 비유한 표현이에요.',
-          mission: '밝은 곳을 피해 촉촉한 낙엽과 흙 속 단서를 따라가요.',
+          mission: '동그란 파동의 한가운데를 톡 눌러요.',
           parentQuestion: '지렁이는 눈으로 그림을 보지 않아도 어떻게 안전한 흙 속을 찾을까요?'
         },
         fish: {
           id: 'fish', emoji: '🐠', name: '물고기', target: 'frog',
-          short: '물고기는 수면 위 세상을 둥근 스넬의 창으로 봐요.',
+          short: '물속에서 위를 보면 물 위 세상이 둥근 창처럼 보여요.',
           kid: '물속에서 위를 보면 둥근 창처럼 휘어 보여요.',
           guide: '물고기 눈으로 개구리를 찾아 보자! 둥근 창 안은 휘고 가장자리는 반짝일 거야.',
           truth: '스넬의 창은 물고기 눈만의 렌즈 효과가 아니라 공기와 물 경계에서 빛이 굴절되며 생기는 현상이에요.',
           app: '가운데 둥근 영역은 굴절되어 압축되고, 바깥 영역은 전반사처럼 어둡게 반사되도록 만들었어요.',
           survival: '물속 동물은 수면 위 그림자와 움직임을 읽어 먹이와 위험을 파악할 수 있어요.',
           caution: '스넬의 창은 물고기 눈 자체가 아니라 물과 공기 경계에서 생기는 굴절 효과예요.',
-          mission: '둥근 물 위 창 안에 모여 보이는 목표물을 찾아요.',
+          mission: '둥근 창 안에 있는 개구리를 톡 눌러요.',
           parentQuestion: '물속에서 위를 보면 왜 하늘이 둥근 창처럼 모여 보일까요?'
         }
       };
 
-      const animalOrder = ['human', 'dog', 'snake', 'bee', 'worm', 'fish'];
+      const animalOrder = ['dog', 'bee', 'fish', 'snake', 'worm', 'human'];
+      const hints = {
+        dog: '강아지처럼 냄새를 따라 공을 찾아봐!',
+        bee: '벌처럼 보라색 무늬를 따라 꽃을 찾아봐!',
+        fish: '물고기처럼 둥근 창 속 개구리를 찾아봐!',
+        snake: '뱀처럼 따뜻한 생쥐를 찾아봐!',
+        worm: '지렁이처럼 진동을 따라 낙엽을 찾아봐!',
+        human: '우리 눈으로 샌드위치를 찾아봐!'
+      };
 
       const dom = {
         menuScreen: document.getElementById('menuScreen'),
@@ -1118,7 +970,9 @@
         cameraPrimaryActions: document.getElementById('cameraPrimaryActions'),
         cameraAnimalBadge: document.getElementById('cameraAnimalBadge'),
         liveStatus: document.getElementById('liveStatus'),
-        versionPill: document.getElementById('versionPill'),
+        menuSound: document.getElementById('menuSound'),
+        gentleSwitch: document.getElementById('gentleSwitch'),
+        missionPreview: document.getElementById('missionPreview'),
         cameraConsentModal: document.getElementById('cameraConsentModal'),
         cameraConsentAcceptBtn: document.getElementById('cameraConsentAcceptBtn'),
         cameraConsentDemoBtn: document.getElementById('cameraConsentDemoBtn'),
@@ -1166,12 +1020,13 @@
       let timerId = 0;
       let rafId = 0;
       let cameraStream = null;
+      let cameraRequest = 0;
       let cameraInfoTimer = null;
       let prevMotionGray = null;
 
       const state = {
         mode: 'menu',
-        animal: 'human',
+        animal: 'dog',
         paused: false,
         compare: false,
         cameraDemo: false,
@@ -1179,7 +1034,7 @@
         timeLeft: 50,
         entities: [],
         particles: [],
-        explored: new Set(['human']),
+        explored: new Set(['dog']),
         lastFrame: 0,
         round: 0,
         manualRipples: [],
@@ -1348,6 +1203,7 @@
         document.body.classList.toggle('reduced-motion', !!settings.reducedMotion);
         document.body.classList.toggle('large-text', !!settings.largeText);
         const pairs = [
+          [dom.gentleSwitch, settings.gentle],
           [dom.soundSwitch, settings.sound],
           [dom.speechSwitch, settings.speech],
           [dom.vibrationSwitch, settings.vibration],
@@ -1368,6 +1224,7 @@
 
       function syncMuteButtons() {
         const muted = !settings.sound && !settings.speech;
+        dom.menuSound.setAttribute('aria-pressed', String(!muted));
         const label = muted ? '🔇 소리 꺼짐' : '🔊 소리';
         [dom.muteBtn, dom.cameraMuteBtn].forEach(btn => {
           if (!btn) return;
@@ -1393,21 +1250,41 @@
         applySettingsToUI();
       }
 
+      let dialogOpener;
+      function showDialog(dialog) {
+        dialogOpener = document.activeElement;
+        dialog.classList.remove('hidden');
+        document.querySelector('main').inert = true;
+        dialog.querySelector('button').focus({ preventScroll: true });
+      }
+
+      function hideDialog(dialog) {
+        dialog.classList.add('hidden');
+        document.querySelector('main').inert = false;
+        if (dialogOpener?.offsetWidth) dialogOpener.focus({ preventScroll: true });
+        dialogOpener = null;
+      }
+
       function openSettings() {
+        if (state.mode === 'playing' && !state.paused) togglePause();
         applySettingsToUI();
-        dom.settingsModal.classList.remove('hidden');
+        showDialog(dom.settingsModal);
       }
 
       function closeSettings() {
-        dom.settingsModal.classList.add('hidden');
+        hideDialog(dom.settingsModal);
       }
 
       function updateCompareButtons() {
-        const label = state.compare ? '👦 비교 켜짐' : '👦 비교';
+        const available = state.animal !== 'human';
+        const comparing = available && state.compare;
+        const label = available ? (comparing ? '비교 끄기' : '사람과 비교') : '사람 시점';
         [dom.compareBtn, dom.cameraCompareBtn].forEach(btn => {
           if (!btn) return;
           btn.textContent = label;
-          btn.classList.toggle('active', state.compare);
+          btn.classList.toggle('active', comparing);
+          btn.disabled = !available;
+          btn.setAttribute('aria-pressed', String(comparing));
         });
       }
 
@@ -1766,16 +1643,6 @@
         ctx2.closePath();
       }
 
-      function shade(ctx2, x, y, rx, ry, alpha = 0.16) {
-        ctx2.save();
-        ctx2.globalAlpha = alpha;
-        ctx2.fillStyle = '#263238';
-        ctx2.beginPath();
-        ctx2.ellipse(x, y, rx, ry, 0, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.restore();
-      }
-
       function starPath(ctx2, r1, r2, points) {
         ctx2.beginPath();
         for (let i = 0; i < points * 2; i++) {
@@ -1789,520 +1656,67 @@
         ctx2.closePath();
       }
 
+      // Decode all targets before starting the clock. Keep the live camera independent.
+      const photos = {};
+      const masks = {};
+      // The silhouette of the same photo drives both heat and UV cues.
+      function makeMask(image, value) {
+        const layer = document.createElement('canvas');
+        layer.width = layer.height = 128;
+        const brush = layer.getContext('2d');
+        brush.drawImage(image, 0, 0, 128, 128);
+        brush.globalCompositeOperation = 'source-in';
+        brush.fillStyle = `rgb(${value}, ${value}, ${value})`;
+        brush.fillRect(0, 0, 128, 128);
+        return layer;
+      }
+      async function loadPhotos() {
+        dom.startBtn.disabled = true;
+        dom.startBtn.querySelector('span').textContent = '준비 중…';
+        try {
+          const entries = await Promise.all(['field', ...ICONS].map(async name => {
+            const image = new Image();
+            image.src = 'assets/' + name + '.webp';
+            await image.decode();
+            return [name, image];
+          }));
+          for (const [key, image] of entries) {
+            if (key !== 'field') masks[key] = makeMask(image, heatForIcon(key));
+          }
+          masks.uv = makeMask(masks.flower, 220);
+          Object.assign(photos, Object.fromEntries(entries));
+          renderMission();
+          dom.startBtn.querySelector('span').textContent = '탐험 시작';
+        } catch {
+          dom.startBtn.querySelector('span').textContent = '다시 불러오기';
+          setLive('사진을 불러오지 못했어요. 다시 불러오기를 눌러 주세요.');
+        } finally {
+          dom.startBtn.disabled = false;
+        }
+      }
+
       function drawWorld(ctx2, time) {
-        const sky = ctx2.createLinearGradient(0, 0, 0, H);
-        sky.addColorStop(0, '#5ecbff');
-        sky.addColorStop(0.62, '#c8f3ff');
-        sky.addColorStop(1, '#e8f5e9');
-        ctx2.fillStyle = sky;
-        ctx2.fillRect(0, 0, W, H);
-
-        // Sun and clouds
-        const sun = ctx2.createRadialGradient(655, 94, 8, 655, 94, 72);
-        sun.addColorStop(0, '#fffde7');
-        sun.addColorStop(0.55, '#ffeb3b');
-        sun.addColorStop(1, 'rgba(255, 193, 7, 0)');
-        ctx2.fillStyle = sun;
-        ctx2.beginPath();
-        ctx2.arc(655, 94, 72, 0, TWO_PI);
-        ctx2.fill();
-        drawCloud(ctx2, 135, 95, 0.9);
-        drawCloud(ctx2, 505, 138, 0.72);
-        drawCloud(ctx2, 310, 70, 0.54);
-
-        // Hills
-        ctx2.fillStyle = '#82c784';
-        ctx2.beginPath();
-        ctx2.moveTo(0, 430);
-        ctx2.bezierCurveTo(150, 260, 270, 310, 398, 430);
-        ctx2.lineTo(0, H);
-        ctx2.closePath();
-        ctx2.fill();
-
-        ctx2.fillStyle = '#67b96d';
-        ctx2.beginPath();
-        ctx2.moveTo(250, 430);
-        ctx2.bezierCurveTo(430, 250, 610, 295, 800, 420);
-        ctx2.lineTo(800, H);
-        ctx2.lineTo(250, H);
-        ctx2.closePath();
-        ctx2.fill();
-
-        // Pond
-        const pond = ctx2.createRadialGradient(585, 505, 20, 585, 505, 190);
-        pond.addColorStop(0, '#80deea');
-        pond.addColorStop(0.72, '#4dd0e1');
-        pond.addColorStop(1, '#26a69a');
-        ctx2.fillStyle = pond;
-        ctx2.beginPath();
-        ctx2.ellipse(590, 512, 210, 72, -0.02, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.globalAlpha = 0.35;
-        ctx2.strokeStyle = '#ffffff';
-        ctx2.lineWidth = 3;
-        for (let i = 0; i < 4; i++) {
-          ctx2.beginPath();
-          ctx2.ellipse(540 + i * 32, 505 + Math.sin(time * 0.001 + i) * 5, 35 + i * 7, 9, 0, 0, TWO_PI);
-          ctx2.stroke();
-        }
-        ctx2.globalAlpha = 1;
-
-        // Ground and flowers
-        ctx2.fillStyle = '#8bc34a';
-        ctx2.beginPath();
-        ctx2.moveTo(0, 500);
-        ctx2.quadraticCurveTo(200, 462, 410, 500);
-        ctx2.quadraticCurveTo(610, 540, 800, 502);
-        ctx2.lineTo(800, H);
-        ctx2.lineTo(0, H);
-        ctx2.closePath();
-        ctx2.fill();
-
-        for (let i = 0; i < 36; i++) {
-          const x = (i * 67 + 37) % W;
-          const y = 522 + ((i * 31) % 68);
-          ctx2.strokeStyle = i % 2 ? '#5aa65d' : '#4caf50';
-          ctx2.lineWidth = 2;
-          ctx2.beginPath();
-          ctx2.moveTo(x, y + 14);
-          ctx2.quadraticCurveTo(x + Math.sin(i) * 9, y + 3, x + Math.cos(i) * 8, y - 8);
-          ctx2.stroke();
-        }
-
+        ctx2.drawImage(photos.field, 0, 0, W, H);
         if (state.animal === 'dog') drawScentTrail(ctx2, time);
 
         state.entities.forEach(ent => {
           ctx2.save();
           ctx2.translate(ent.x, ent.y);
           ctx2.rotate(ent.angle);
-          const bounce = 1 + Math.sin(time * 0.006 + ent.seed) * 0.035;
-          ctx2.scale(ent.scale * bounce, ent.scale * bounce);
+          ctx2.scale(ent.scale, ent.scale);
           drawIcon(ctx2, ent.icon, ent.isTarget);
           ctx2.restore();
         });
       }
 
-      function drawCloud(ctx2, x, y, s) {
-        ctx2.save();
-        ctx2.translate(x, y);
-        ctx2.scale(s, s);
-        ctx2.fillStyle = 'rgba(255,255,255,0.86)';
-        ctx2.beginPath();
-        ctx2.arc(-32, 8, 25, 0, TWO_PI);
-        ctx2.arc(-8, -7, 30, 0, TWO_PI);
-        ctx2.arc(25, 4, 26, 0, TWO_PI);
-        ctx2.arc(52, 14, 18, 0, TWO_PI);
-        ctx2.rect(-42, 8, 94, 28);
-        ctx2.fill();
-        ctx2.restore();
-      }
-
       function drawIcon(ctx2, icon, isTarget = false) {
+        const item = photos[icon];
+        if (!item) return;
         ctx2.save();
-        if (isTarget) {
-          ctx2.shadowColor = 'rgba(255, 235, 59, 0.62)';
-          ctx2.shadowBlur = 14;
-        } else {
-          ctx2.shadowColor = 'rgba(38, 50, 56, 0.18)';
-          ctx2.shadowBlur = 8;
-        }
-        if (icon === 'mouse') drawMouse(ctx2);
-        else if (icon === 'frog') drawFrog(ctx2);
-        else if (icon === 'flower') drawFlower(ctx2);
-        else if (icon === 'sandwich') drawSandwich(ctx2);
-        else if (icon === 'rice') drawRice(ctx2);
-        else if (icon === 'ball') drawBall(ctx2);
-        else if (icon === 'leaf') drawLeaf(ctx2);
-        ctx2.restore();
-      }
-
-      function drawMouse(ctx2) {
-        shade(ctx2, -4, 40, 45, 10, 0.13);
-        ctx2.save();
-        ctx2.lineCap = 'round';
-        ctx2.lineJoin = 'round';
-        ctx2.strokeStyle = '#b98b8f';
-        ctx2.lineWidth = 6;
-        ctx2.beginPath();
-        ctx2.moveTo(-25, 18);
-        ctx2.bezierCurveTo(-55, 34, -72, 2, -48, -12);
-        ctx2.bezierCurveTo(-28, -24, -35, -43, -58, -35);
-        ctx2.stroke();
-
-        const body = ctx2.createRadialGradient(-8, -2, 5, -3, 8, 40);
-        body.addColorStop(0, '#f5f5f5');
-        body.addColorStop(0.68, '#d0d3d7');
-        body.addColorStop(1, '#9ea7ad');
-        ctx2.fillStyle = body;
-        ctx2.beginPath();
-        ctx2.ellipse(-6, 8, 35, 25, -0.05, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.fillStyle = '#c6ccd1';
-        ctx2.beginPath();
-        ctx2.arc(22, -5, 20, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.fillStyle = '#b9c0c7';
-        ctx2.beginPath();
-        ctx2.arc(8, -25, 13, 0, TWO_PI);
-        ctx2.arc(30, -25, 11, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.fillStyle = '#ffc2ca';
-        ctx2.beginPath();
-        ctx2.arc(8, -25, 7, 0, TWO_PI);
-        ctx2.arc(30, -25, 6, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.fillStyle = '#263238';
-        ctx2.beginPath();
-        ctx2.arc(31, -8, 3.3, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.fillStyle = '#ff8a9a';
-        ctx2.beginPath();
-        ctx2.arc(42, -1, 4.2, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.strokeStyle = '#6d747a';
-        ctx2.lineWidth = 1.8;
-        for (let i = -1; i <= 1; i++) {
-          ctx2.beginPath();
-          ctx2.moveTo(35, -1);
-          ctx2.lineTo(52, i * 8 - 1);
-          ctx2.stroke();
-        }
-
-        ctx2.strokeStyle = '#8e9aa1';
-        ctx2.lineWidth = 4;
-        ctx2.beginPath();
-        ctx2.moveTo(-18, 24);
-        ctx2.lineTo(-24, 32);
-        ctx2.moveTo(5, 25);
-        ctx2.lineTo(12, 33);
-        ctx2.stroke();
-        ctx2.restore();
-      }
-
-      function drawFrog(ctx2) {
-        shade(ctx2, 0, 42, 48, 11, 0.13);
-        ctx2.save();
-        ctx2.lineCap = 'round';
-        ctx2.lineJoin = 'round';
-
-        ctx2.strokeStyle = '#2e7d32';
-        ctx2.lineWidth = 10;
-        ctx2.beginPath();
-        ctx2.moveTo(-27, 15);
-        ctx2.quadraticCurveTo(-48, 24, -42, 43);
-        ctx2.moveTo(27, 15);
-        ctx2.quadraticCurveTo(48, 24, 42, 43);
-        ctx2.moveTo(-18, 22);
-        ctx2.quadraticCurveTo(-38, 36, -16, 41);
-        ctx2.moveTo(18, 22);
-        ctx2.quadraticCurveTo(38, 36, 16, 41);
-        ctx2.stroke();
-
-        const body = ctx2.createRadialGradient(-12, -12, 4, 0, 12, 48);
-        body.addColorStop(0, '#a5d66d');
-        body.addColorStop(0.52, '#4caf50');
-        body.addColorStop(1, '#1b5e20');
-        ctx2.fillStyle = body;
-        ctx2.beginPath();
-        ctx2.ellipse(0, 10, 38, 30, 0, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.fillStyle = '#76c75d';
-        ctx2.beginPath();
-        ctx2.ellipse(0, -4, 34, 24, 0, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.fillStyle = '#89d26b';
-        ctx2.beginPath();
-        ctx2.arc(-22, -24, 14, 0, TWO_PI);
-        ctx2.arc(22, -24, 14, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.fillStyle = '#fffde7';
-        ctx2.beginPath();
-        ctx2.arc(-22, -24, 9, 0, TWO_PI);
-        ctx2.arc(22, -24, 9, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.fillStyle = '#263238';
-        ctx2.beginPath();
-        ctx2.arc(-20, -23, 4, 0, TWO_PI);
-        ctx2.arc(20, -23, 4, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.strokeStyle = '#1b5e20';
-        ctx2.lineWidth = 3;
-        ctx2.beginPath();
-        ctx2.moveTo(-18, 2);
-        ctx2.quadraticCurveTo(0, 13, 18, 2);
-        ctx2.stroke();
-
-        ctx2.fillStyle = 'rgba(27,94,32,0.28)';
-        [-14, 8, 19].forEach((x, i) => {
-          ctx2.beginPath();
-          ctx2.arc(x, 13 + i * 3, 4.2, 0, TWO_PI);
-          ctx2.fill();
-        });
-        ctx2.restore();
-      }
-
-      function drawFlower(ctx2) {
-        shade(ctx2, 0, 44, 34, 8, 0.11);
-        ctx2.save();
-        ctx2.lineCap = 'round';
-        ctx2.strokeStyle = '#3f8f42';
-        ctx2.lineWidth = 5;
-        ctx2.beginPath();
-        ctx2.moveTo(0, 22);
-        ctx2.quadraticCurveTo(-8, 44, -2, 52);
-        ctx2.stroke();
-        ctx2.fillStyle = '#66bb6a';
-        ctx2.beginPath();
-        ctx2.ellipse(-12, 35, 13, 6, -0.45, 0, TWO_PI);
-        ctx2.ellipse(13, 39, 12, 6, 0.42, 0, TWO_PI);
-        ctx2.fill();
-
-        const colors = ['#ff80ab', '#ec407a', '#d81b60', '#ab47bc', '#7e57c2'];
-        for (let layer = 0; layer < 5; layer++) {
-          const radius = 13 + layer * 4.4;
-          const petalX = 10.5 - layer * 0.6;
-          const petalY = 18 - layer * 0.9;
-          ctx2.fillStyle = colors[layer];
-          ctx2.globalAlpha = 0.92 - layer * 0.08;
-          for (let i = 0; i < 5; i++) {
-            ctx2.save();
-            ctx2.rotate(i * TWO_PI / 5 + layer * 0.09);
-            ctx2.beginPath();
-            ctx2.ellipse(0, -radius, petalX, petalY, 0, 0, TWO_PI);
-            ctx2.fill();
-            ctx2.restore();
-          }
-        }
-        ctx2.globalAlpha = 1;
-
-        const center = ctx2.createRadialGradient(0, 0, 2, 0, 0, 17);
-        center.addColorStop(0, '#fff59d');
-        center.addColorStop(0.48, '#ffca28');
-        center.addColorStop(1, '#5e35b1');
-        ctx2.fillStyle = center;
-        ctx2.beginPath();
-        ctx2.arc(0, 0, 17, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.strokeStyle = 'rgba(49,27,146,0.52)';
-        ctx2.lineWidth = 3;
-        ctx2.beginPath();
-        ctx2.arc(0, 0, 8, 0, TWO_PI);
-        ctx2.stroke();
-        ctx2.restore();
-      }
-
-      function drawSandwich(ctx2) {
-        shade(ctx2, 0, 43, 45, 9, 0.13);
-        ctx2.save();
-        ctx2.lineJoin = 'round';
-        ctx2.lineCap = 'round';
-
-        // Back bread
-        ctx2.fillStyle = '#f6c56e';
-        ctx2.strokeStyle = '#d28b35';
-        ctx2.lineWidth = 3;
-        ctx2.beginPath();
-        ctx2.moveTo(-42, -18);
-        ctx2.lineTo(34, -34);
-        ctx2.lineTo(44, 15);
-        ctx2.lineTo(-29, 34);
-        ctx2.closePath();
-        ctx2.fill();
-        ctx2.stroke();
-
-        // Lettuce wave
-        ctx2.fillStyle = '#66bb6a';
-        ctx2.beginPath();
-        ctx2.moveTo(-38, -4);
-        for (let x = -38; x <= 42; x += 10) {
-          ctx2.quadraticCurveTo(x + 5, -14 + Math.sin(x) * 2, x + 10, -4);
-        }
-        ctx2.lineTo(38, 8);
-        for (let x = 38; x >= -38; x -= 10) {
-          ctx2.quadraticCurveTo(x - 5, 17 + Math.cos(x) * 2, x - 10, 8);
-        }
-        ctx2.closePath();
-        ctx2.fill();
-
-        // Cheese and tomato/ham layers
-        ctx2.fillStyle = '#ffeb3b';
-        ctx2.beginPath();
-        ctx2.moveTo(-35, 4);
-        ctx2.lineTo(39, -9);
-        ctx2.lineTo(35, 16);
-        ctx2.lineTo(-30, 28);
-        ctx2.closePath();
-        ctx2.fill();
-        ctx2.fillStyle = '#ef5350';
-        ctx2.beginPath();
-        ctx2.ellipse(-9, 4, 14, 8, -0.18, 0, TWO_PI);
-        ctx2.ellipse(19, -1, 14, 8, -0.18, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.fillStyle = '#f48fb1';
-        ctx2.beginPath();
-        ctx2.moveTo(-30, 15);
-        ctx2.lineTo(40, 1);
-        ctx2.lineTo(36, 22);
-        ctx2.lineTo(-25, 36);
-        ctx2.closePath();
-        ctx2.fill();
-
-        // Front bread
-        const bread = ctx2.createLinearGradient(-40, -2, 42, 34);
-        bread.addColorStop(0, '#ffe0a3');
-        bread.addColorStop(0.65, '#f4b35c');
-        bread.addColorStop(1, '#d18a32');
-        ctx2.fillStyle = bread;
-        ctx2.strokeStyle = '#b86d24';
-        ctx2.lineWidth = 3;
-        ctx2.beginPath();
-        ctx2.moveTo(-43, -5);
-        ctx2.lineTo(42, -22);
-        ctx2.lineTo(43, 24);
-        ctx2.lineTo(-31, 43);
-        ctx2.closePath();
-        ctx2.fill();
-        ctx2.stroke();
-
-        ctx2.strokeStyle = 'rgba(255,255,255,0.45)';
-        ctx2.lineWidth = 3;
-        ctx2.beginPath();
-        ctx2.moveTo(-25, -1);
-        ctx2.lineTo(26, -12);
-        ctx2.stroke();
-        ctx2.fillStyle = '#8d5a27';
-        [[-14, 9], [3, 4], [21, 16]].forEach(([x, y]) => {
-          ctx2.beginPath();
-          ctx2.arc(x, y, 2.2, 0, TWO_PI);
-          ctx2.fill();
-        });
-        ctx2.restore();
-      }
-
-      function drawRice(ctx2) {
-        shade(ctx2, 0, 43, 40, 8, 0.12);
-        ctx2.save();
-        ctx2.lineCap = 'round';
-        ctx2.fillStyle = '#fdfdfd';
-        ctx2.beginPath();
-        ctx2.ellipse(0, -2, 34, 21, 0, Math.PI, TWO_PI);
-        ctx2.ellipse(0, -2, 34, 18, 0, 0, Math.PI);
-        ctx2.fill();
-
-        ctx2.fillStyle = '#ffffff';
-        for (let i = 0; i < 18; i++) {
-          const x = -26 + (i % 6) * 10 + Math.sin(i * 2.1) * 2;
-          const y = -15 + Math.floor(i / 6) * 9 + Math.cos(i) * 2;
-          ctx2.beginPath();
-          ctx2.ellipse(x, y, 6, 2.6, Math.sin(i) * 0.7, 0, TWO_PI);
-          ctx2.fill();
-        }
-
-        const bowl = ctx2.createLinearGradient(0, 2, 0, 44);
-        bowl.addColorStop(0, '#90caf9');
-        bowl.addColorStop(1, '#1976d2');
-        ctx2.fillStyle = bowl;
-        ctx2.strokeStyle = '#0d47a1';
-        ctx2.lineWidth = 3;
-        ctx2.beginPath();
-        ctx2.moveTo(-42, 0);
-        ctx2.quadraticCurveTo(-36, 45, 0, 47);
-        ctx2.quadraticCurveTo(36, 45, 42, 0);
-        ctx2.closePath();
-        ctx2.fill();
-        ctx2.stroke();
-        ctx2.fillStyle = 'rgba(255,255,255,0.42)';
-        ctx2.beginPath();
-        ctx2.ellipse(-14, 20, 10, 5, -0.25, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.restore();
-      }
-
-      function drawBall(ctx2) {
-        shade(ctx2, 0, 43, 38, 8, 0.13);
-        ctx2.save();
-        const ball = ctx2.createRadialGradient(-16, -17, 5, 0, 0, 42);
-        ball.addColorStop(0, '#ffffff');
-        ball.addColorStop(0.17, '#90caf9');
-        ball.addColorStop(0.55, '#42a5f5');
-        ball.addColorStop(1, '#1565c0');
-        ctx2.fillStyle = ball;
-        ctx2.beginPath();
-        ctx2.arc(0, 0, 39, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.save();
-        ctx2.clip();
-        ctx2.strokeStyle = 'rgba(255,255,255,0.82)';
-        ctx2.lineWidth = 7;
-        ctx2.beginPath();
-        ctx2.arc(-23, 0, 43, -1.05, 1.05);
-        ctx2.stroke();
-        ctx2.beginPath();
-        ctx2.arc(23, 0, 43, Math.PI - 1.05, Math.PI + 1.05);
-        ctx2.stroke();
-        ctx2.strokeStyle = 'rgba(13,71,161,0.42)';
-        ctx2.lineWidth = 4;
-        ctx2.beginPath();
-        ctx2.moveTo(-39, 0);
-        ctx2.quadraticCurveTo(0, 12, 39, 0);
-        ctx2.stroke();
-        ctx2.restore();
-
-        ctx2.fillStyle = 'rgba(255,255,255,0.62)';
-        ctx2.beginPath();
-        ctx2.ellipse(-14, -18, 12, 7, -0.5, 0, TWO_PI);
-        ctx2.fill();
-        ctx2.restore();
-      }
-
-      function drawLeaf(ctx2) {
-        shade(ctx2, 0, 43, 40, 8, 0.12);
-        ctx2.save();
-        ctx2.rotate(-0.28);
-        const leaf = ctx2.createLinearGradient(-35, -24, 35, 35);
-        leaf.addColorStop(0, '#cddc39');
-        leaf.addColorStop(0.48, '#8bc34a');
-        leaf.addColorStop(1, '#4e8d2c');
-        ctx2.fillStyle = leaf;
-        ctx2.strokeStyle = '#33691e';
-        ctx2.lineWidth = 3;
-        ctx2.beginPath();
-        ctx2.moveTo(-40, 22);
-        ctx2.bezierCurveTo(-34, -28, 18, -48, 43, -7);
-        ctx2.bezierCurveTo(22, 29, -3, 47, -40, 22);
-        ctx2.closePath();
-        ctx2.fill();
-        ctx2.stroke();
-
-        ctx2.strokeStyle = 'rgba(51,105,30,0.75)';
-        ctx2.lineWidth = 3;
-        ctx2.beginPath();
-        ctx2.moveTo(-34, 20);
-        ctx2.quadraticCurveTo(2, 6, 38, -8);
-        ctx2.stroke();
-        ctx2.lineWidth = 2;
-        for (let i = -2; i <= 3; i++) {
-          const x = i * 10;
-          ctx2.beginPath();
-          ctx2.moveTo(x, 7 - i * 2);
-          ctx2.lineTo(x + 9, -2 - i * 5);
-          ctx2.stroke();
-        }
-
-        ctx2.fillStyle = 'rgba(255,255,255,0.5)';
-        [[-8, -12], [12, -18], [18, 2]].forEach(([x, y]) => {
-          ctx2.beginPath();
-          ctx2.ellipse(x, y, 4, 8, 0.6, 0, TWO_PI);
-          ctx2.fill();
-        });
+        ctx2.shadowColor = isTarget ? 'rgba(255,244,138,.95)' : 'rgba(16,39,22,.48)';
+        ctx2.shadowBlur = isTarget ? 12 : 6;
+        ctx2.shadowOffsetY = isTarget ? 0 : 4;
+        ctx2.drawImage(item, -51, -51, 102, 102);
         ctx2.restore();
       }
 
@@ -2325,63 +1739,26 @@
         ctx2.restore();
       }
 
-      function drawTemperatureWorld(ctx2, time) {
-        const coolSky = ctx2.createLinearGradient(0, 0, 0, H);
-        coolSky.addColorStop(0, 'rgb(46,46,46)');
-        coolSky.addColorStop(0.72, 'rgb(78,78,78)');
-        coolSky.addColorStop(1, 'rgb(96,96,96)');
-        ctx2.fillStyle = coolSky;
+      function drawTemperatureWorld(ctx2) {
+        ctx2.fillStyle = '#404040';
         ctx2.fillRect(0, 0, W, H);
-
-        ctx2.fillStyle = 'rgb(170,170,170)';
-        ctx2.beginPath();
-        ctx2.arc(655, 94, 52, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.fillStyle = 'rgb(88,88,88)';
-        ctx2.beginPath();
-        ctx2.moveTo(0, 430);
-        ctx2.bezierCurveTo(150, 260, 270, 310, 398, 430);
-        ctx2.lineTo(0, H);
-        ctx2.closePath();
-        ctx2.fill();
-        ctx2.fillStyle = 'rgb(95,95,95)';
-        ctx2.beginPath();
-        ctx2.moveTo(250, 430);
-        ctx2.bezierCurveTo(430, 250, 610, 295, 800, 420);
-        ctx2.lineTo(800, H);
-        ctx2.lineTo(250, H);
-        ctx2.closePath();
-        ctx2.fill();
-
-        ctx2.fillStyle = 'rgb(38,38,38)';
-        ctx2.beginPath();
-        ctx2.ellipse(590, 512, 210, 72, -0.02, 0, TWO_PI);
-        ctx2.fill();
-
-        ctx2.fillStyle = 'rgb(100,100,100)';
-        ctx2.beginPath();
-        ctx2.moveTo(0, 500);
-        ctx2.quadraticCurveTo(200, 462, 410, 500);
-        ctx2.quadraticCurveTo(610, 540, 800, 502);
-        ctx2.lineTo(800, H);
-        ctx2.lineTo(0, H);
-        ctx2.closePath();
-        ctx2.fill();
-
         ctx2.save();
-        ctx2.filter = 'blur(13px)';
+        ctx2.globalAlpha = 0.22;
+        ctx2.drawImage(photos.field, 0, 0, W, H);
+        ctx2.globalAlpha = 1;
+        ctx2.filter = 'blur(5px)';
         for (const ent of state.entities) {
-          const heat = heatForIcon(ent.icon);
-          const grad = ctx2.createRadialGradient(ent.x, ent.y, 0, ent.x, ent.y, ent.radius * 1.35);
-          grad.addColorStop(0, `rgb(${heat},${heat},${heat})`);
-          grad.addColorStop(0.7, `rgb(${Math.max(0, heat - 28)},${Math.max(0, heat - 28)},${Math.max(0, heat - 28)})`);
-          grad.addColorStop(1, 'rgba(70,70,70,0)');
-          ctx2.fillStyle = grad;
-          ctx2.beginPath();
-          ctx2.arc(ent.x, ent.y, ent.radius * 1.35, 0, TWO_PI);
-          ctx2.fill();
+          drawMask(ctx2, ent, masks[ent.icon]);
         }
+        ctx2.restore();
+      }
+
+      function drawMask(ctx2, ent, mask) {
+        ctx2.save();
+        ctx2.translate(ent.x, ent.y);
+        ctx2.rotate(ent.angle);
+        ctx2.scale(ent.scale, ent.scale);
+        ctx2.drawImage(mask, -51, -51, 102, 102);
         ctx2.restore();
       }
 
@@ -2396,54 +1773,11 @@
         return 100;
       }
 
-      function drawUVWorld(ctx2, time) {
-        ctx2.fillStyle = 'rgb(12,12,12)';
+      function drawUVWorld(ctx2) {
+        ctx2.fillStyle = '#0c0c0c';
         ctx2.fillRect(0, 0, W, H);
-        ctx2.fillStyle = 'rgb(34,34,34)';
-        ctx2.beginPath();
-        ctx2.moveTo(0, 500);
-        ctx2.quadraticCurveTo(200, 462, 410, 500);
-        ctx2.quadraticCurveTo(610, 540, 800, 502);
-        ctx2.lineTo(800, H);
-        ctx2.lineTo(0, H);
-        ctx2.closePath();
-        ctx2.fill();
-
         for (const ent of state.entities) {
-          if (ent.icon === 'flower') {
-            ctx2.save();
-            ctx2.translate(ent.x, ent.y);
-            ctx2.rotate(ent.angle);
-            ctx2.scale(ent.scale, ent.scale);
-            const pulse = 0.86 + Math.sin(time * 0.004 + ent.seed) * 0.1;
-            ctx2.globalAlpha = ent.isTarget ? 1 : 0.62;
-            ctx2.fillStyle = `rgb(${Math.floor(190 * pulse)},${Math.floor(190 * pulse)},${Math.floor(190 * pulse)})`;
-            for (let i = 0; i < 5; i++) {
-              ctx2.save();
-              ctx2.rotate(i * TWO_PI / 5);
-              ctx2.beginPath();
-              ctx2.ellipse(0, -23, 8, 26, 0, 0, TWO_PI);
-              ctx2.fill();
-              ctx2.restore();
-            }
-            ctx2.fillStyle = 'rgb(255,255,255)';
-            for (let i = 0; i < 5; i++) {
-              ctx2.save();
-              ctx2.rotate(i * TWO_PI / 5 + 0.2);
-              ctx2.beginPath();
-              ctx2.moveTo(0, -3);
-              ctx2.lineTo(6, -35);
-              ctx2.lineTo(-6, -35);
-              ctx2.closePath();
-              ctx2.fill();
-              ctx2.restore();
-            }
-            ctx2.fillStyle = 'rgb(235,235,235)';
-            ctx2.beginPath();
-            ctx2.arc(0, 0, 16, 0, TWO_PI);
-            ctx2.fill();
-            ctx2.restore();
-          }
+          if (ent.icon === 'flower') drawMask(ctx2, ent, masks.uv);
         }
       }
 
@@ -2632,7 +1966,7 @@
             const ag = sg / count;
             const ab = sb / count;
             const au = su / count;
-            const ro = clamp(ar * 0.045);
+            const ro = clamp(ar * 0.045 + Math.max(0, au - 15) * 0.88);
             const go = clamp(ag * 0.62 + au * 0.16);
             const bo = clamp(ab * 0.58 + au * 1.05);
             for (let y = by; y < Math.min(H, by + size); y++) {
@@ -2761,7 +2095,7 @@
         outCtx.fillStyle = 'rgba(255,255,255,0.9)';
         outCtx.font = 'bold 20px system-ui, sans-serif';
         outCtx.textAlign = 'center';
-        outCtx.fillText('진동 파동을 따라가요', target.x, Math.max(26, target.y - 72));
+        outCtx.fillText('진동을 따라가요', clamp(target.x, 90, W - 90), Math.max(26, target.y - 72));
         outCtx.restore();
       }
 
@@ -2776,12 +2110,12 @@
           if (camera && settings.aiThermal) {
             applyAISnakeThermalFilter(outCtx, time);
           } else {
-            if (!camera) drawTemperatureWorld(heatCtx, time);
+            if (!camera) drawTemperatureWorld(heatCtx);
             applySnakeFilter(outCtx, !camera);
             if (camera) drawCameraBadge(outCtx, '의사 열화상: 실제 적외선 열 카메라가 아니에요');
           }
         } else if (state.animal === 'bee') {
-          if (!camera) drawUVWorld(uvCtx, time);
+          if (!camera) drawUVWorld(uvCtx);
           applyBeeFilter(outCtx, !camera);
           if (camera) drawCameraBadge(outCtx, 'UV 비유: 화면의 보라색은 약속 색이에요');
         } else if (state.animal === 'fish') {
@@ -2857,49 +2191,23 @@
       }
 
       function drawCameraDemoToBase(time) {
-        const sky = baseCtx.createLinearGradient(0, 0, 0, H);
-        sky.addColorStop(0, '#ffe082');
-        sky.addColorStop(0.45, '#b3e5fc');
-        sky.addColorStop(1, '#c8e6c9');
-        baseCtx.fillStyle = sky;
-        baseCtx.fillRect(0, 0, W, H);
-        baseCtx.save();
-        baseCtx.globalAlpha = 0.95;
-        drawCloud(baseCtx, 135, 88, 0.8);
-        drawCloud(baseCtx, 540, 120, 0.62);
-        baseCtx.restore();
-        baseCtx.fillStyle = '#8bc34a';
-        baseCtx.beginPath();
-        baseCtx.moveTo(0, 480);
-        baseCtx.quadraticCurveTo(220, 420, 410, 495);
-        baseCtx.quadraticCurveTo(640, 560, 800, 485);
-        baseCtx.lineTo(800, H);
-        baseCtx.lineTo(0, H);
-        baseCtx.closePath();
-        baseCtx.fill();
-        const items = [
-          ['flower', 185 + Math.sin(time * 0.001) * 10, 335, 1.1],
-          ['ball', 590 + Math.cos(time * 0.0012) * 18, 382, 1.0],
-          ['sandwich', 385, 302 + Math.sin(time * 0.0014) * 9, 0.95],
-          ['mouse', 660, 465, 0.8],
-          ['leaf', 270, 480, 0.9]
-        ];
-        items.forEach(([icon, x, y, scale]) => {
+        if (!photos.field) {
+          drawCameraPlaceholder(baseCtx, dom.startBtn.disabled ? '사진을 준비하고 있어요' : '처음 화면에서 사진을 다시 불러와 주세요');
+          return true;
+        }
+        baseCtx.drawImage(photos.field, 0, 0, W, H);
+        const drift = settings.reducedMotion ? 0 : Math.sin(time * 0.001) * 18;
+        for (const [name, x, y] of [
+          ['flower', 190 + drift, 180], ['ball', 555 - drift, 170],
+          ['sandwich', 380, 305 + drift], ['mouse', 605, 408],
+          ['leaf', 180, 445], ['frog', 412, 106]
+        ]) {
           baseCtx.save();
           baseCtx.translate(x, y);
-          baseCtx.scale(scale, scale);
-          drawIcon(baseCtx, icon, icon === ANIMALS[state.animal].target);
+          baseCtx.scale(1.23, 1.23);
+          drawIcon(baseCtx, name);
           baseCtx.restore();
-        });
-        baseCtx.save();
-        baseCtx.fillStyle = 'rgba(0,0,0,0.34)';
-        roundedRect(baseCtx, 24, 22, 345, 42, 21);
-        baseCtx.fill();
-        baseCtx.fillStyle = '#fff';
-        baseCtx.font = 'bold 19px system-ui, sans-serif';
-        baseCtx.textAlign = 'left';
-        baseCtx.fillText('카메라가 없어도 필터를 시험하는 샘플 장면', 42, 50);
-        baseCtx.restore();
+        }
         return true;
       }
 
@@ -3003,12 +2311,12 @@
       }
 
       function updatePhysics(dt) {
-        const step = dt / 16.67;
+        const step = dt / 16.67 * (settings.gentle ? 0.48 : 1);
         const ents = state.entities;
         for (const e of ents) {
           e.x += e.vx * step;
           e.y += e.vy * step;
-          e.angle += e.spin * step;
+          e.angle = settings.reducedMotion ? 0 : Math.sin(e.seed + state.lastFrame * 0.0015) * 0.12;
 
           if (e.x < e.radius) {
             e.x = e.radius;
@@ -3023,6 +2331,22 @@
           } else if (e.y > H - e.radius) {
             e.y = H - e.radius;
             e.vy = -Math.abs(e.vy);
+          }
+        }
+
+        // Keep all targets within the visible circular window under water.
+        if (state.animal === 'fish') {
+          for (const e of ents) {
+            const dx = e.x - fishMap.cx, dy = e.y - fishMap.cy;
+            const distance = Math.hypot(dx, dy);
+            const limit = fishMap.radius - e.radius;
+            if (distance <= limit) continue;
+            const nx = dx / distance, ny = dy / distance;
+            e.x = fishMap.cx + nx * limit;
+            e.y = fishMap.cy + ny * limit;
+            const outward = Math.max(0, e.vx * nx + e.vy * ny);
+            e.vx -= 2 * outward * nx;
+            e.vy -= 2 * outward * ny;
           }
         }
 
@@ -3060,15 +2384,22 @@
         const animal = ANIMALS[state.animal];
         const targetIcon = animal.target;
         const decoys = ICONS.filter(icon => icon !== targetIcon);
-        const count = state.animal === 'worm' ? 4 : 6;
+        const count = state.animal === 'worm' || settings.gentle ? 4 : 6;
         const ents = [];
 
         function newEntity(icon, isTarget) {
           const radius = icon === 'sandwich' ? 56 : (icon === 'frog' ? 52 : 48);
           let x, y, ok = false, tries = 0;
           while (!ok && tries++ < 80) {
-            x = rand(radius + 20, W - radius - 20);
-            y = rand(radius + 20, H - radius - 20);
+            if (state.animal === 'fish') {
+              const direction = rand(0, TWO_PI);
+              const distance = Math.sqrt(Math.random()) * (fishMap.radius - radius);
+              x = fishMap.cx + Math.cos(direction) * distance;
+              y = fishMap.cy + Math.sin(direction) * distance;
+            } else {
+              x = rand(radius + 20, W - radius - 20);
+              y = rand(radius + 20, H - radius - 20);
+            }
             ok = ents.every(e => Math.hypot(e.x - x, e.y - y) > e.radius + radius + 26);
           }
           const angle = rand(0, TWO_PI);
@@ -3080,7 +2411,6 @@
             x, y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
-            spin: rand(-0.018, 0.018),
             angle: rand(-0.18, 0.18),
             radius,
             scale: isTarget ? 1.02 : rand(0.88, 1.0),
@@ -3090,7 +2420,7 @@
 
         ents.push(newEntity(targetIcon, true));
         for (let i = 0; i < count; i++) {
-          const icon = decoys[(i + state.round + Math.floor(Math.random() * decoys.length)) % decoys.length];
+          const [icon] = decoys.splice(Math.floor(Math.random() * decoys.length), 1);
           ents.push(newEntity(icon, false));
         }
         state.entities = ents;
@@ -3099,7 +2429,7 @@
       }
 
       function updateParticles(dt) {
-        const step = dt / 16.67;
+        const step = dt / 16.67 * (settings.gentle ? 0.48 : 1);
         state.particles = state.particles.filter(p => {
           p.life -= step;
           p.x += p.vx * step;
@@ -3172,8 +2502,15 @@
         const rect = dom.gameCanvas.getBoundingClientRect();
         let x = (ev.clientX - rect.left) * W / rect.width;
         const y = (ev.clientY - rect.top) * H / rect.height;
-        if (state.compare && state.animal !== 'human') {
-          x = x < W / 2 ? x * 2 : (x - W / 2) * 2;
+        const split = state.compare && state.animal !== 'human';
+        const filtered = !split || x >= W / 2;
+        if (split) x = filtered ? (x - W / 2) * 2 : x * 2;
+        // Reverse the refraction lookup only on the fish side of a comparison.
+        if (filtered && state.animal === 'fish') {
+          const p = clamp(Math.floor(y), 0, H - 1) * W + clamp(Math.floor(x), 0, W - 1);
+          if (fishMap.outside[p]) return { x: -W, y: -H };
+          const source = fishMap.srcG[p] / 4;
+          return { x: source % W, y: Math.floor(source / W) };
         }
         return { x, y };
       }
@@ -3207,12 +2544,16 @@
           if (best && !best.isTarget) {
             state.entities = state.entities.filter(e => e !== best);
           }
-          state.timeLeft = Math.max(0, state.timeLeft - (best ? 3 : 1));
-          state.score = Math.max(0, state.score - (best ? 2 : 0));
+          if (!settings.gentle) {
+            state.timeLeft = Math.max(0, state.timeLeft - (best ? 3 : 1));
+            state.score = Math.max(0, state.score - (best ? 2 : 0));
+            vibrate(best ? [160, 40, 90] : 90);
+            failSound();
+          } else {
+            tone(310, 0.09, 0, 'sine', 0.035);
+          }
           updateHud();
           addBurst(x, y, false);
-          vibrate(best ? [160, 40, 90] : 90);
-          failSound();
           if (state.timeLeft <= 0) endGame();
         }
       }
@@ -3309,26 +2650,30 @@
 
       function setAnimal(id, announce) {
         state.animal = id;
+        updateCompareButtons();
         state.explored.add(id);
         document.querySelectorAll('[data-animal]').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.animal === id);
+          const selected = btn.dataset.animal === id;
+          btn.classList.toggle('active', selected);
+          btn.setAttribute('aria-pressed', String(selected));
         });
         const animal = ANIMALS[id];
-        dom.tipText.textContent = `${animal.emoji} ${animal.name}: ${animal.short}`;
+        dom.missionPreview.textContent = hints[id];
+        dom.tipText.textContent = animal.short;
         if (dom.survivalMissionText) dom.survivalMissionText.textContent = animal.mission || animal.short;
         setLive(`${animal.name} 시야를 선택했어요. ${animal.short}`);
-        if (dom.cameraAnimalBadge) dom.cameraAnimalBadge.textContent = `${animal.emoji} ${animal.name}`;
+        if (dom.cameraAnimalBadge) dom.cameraAnimalBadge.textContent = animal.name;
         updateCameraStatus();
         if (aiThermalActive()) ensureAIModel();
         renderMission();
         if (state.mode === 'playing') spawnRound();
         if (announce) {
-          speak(animal.guide);
+          speak(state.mode === 'menu' ? hints[id] : animal.guide);
           if (id === 'worm') pingSound();
         }
       }
 
-      function buildAnimalButtons(container, compact) {
+      function buildAnimalButtons(container) {
         container.innerHTML = '';
         animalOrder.forEach(id => {
           const animal = ANIMALS[id];
@@ -3336,7 +2681,7 @@
           btn.type = 'button';
           btn.className = 'animal-chip';
           btn.dataset.animal = id;
-          btn.textContent = compact ? `${animal.emoji} ${animal.name}` : `${animal.emoji} ${animal.name} 눈`;
+          btn.innerHTML = `<span class="portrait"><img src="assets/${id}.webp" alt=""></span><span>${animal.name}</span>`;
           btn.addEventListener('click', () => setAnimal(id, true));
           container.appendChild(btn);
         });
@@ -3371,6 +2716,8 @@
       }
 
       function showScreen(which) {
+        document.body.dataset.screen = which;
+        window.scrollTo(0, 0);
         dom.menuScreen.classList.toggle('hidden', which !== 'menu');
         dom.gameScreen.classList.toggle('hidden', which !== 'game');
         dom.cameraScreen.classList.toggle('hidden', which !== 'camera');
@@ -3422,27 +2769,28 @@
         dom.finalScore.textContent = `${state.score}점`;
         renderEyeBook();
         showScreen('result');
-        speak(`탐험 완료! 점수는 ${state.score}점이야. 비밀 눈 백과사전을 살펴보자.`);
+        speak(`탐험 완료! 점수는 ${state.score}점이야. 나의 탐험 도감을 살펴보자.`);
       }
 
       function renderEyeBook() {
         const explored = animalOrder.filter(id => state.explored.has(id));
-        const questionAnimal = ANIMALS[explored[explored.length - 1] || state.animal] || ANIMALS.human;
+        const questionAnimal = ANIMALS[state.animal];
         if (dom.parentQuestionBox) {
-          dom.parentQuestionBox.innerHTML = `<strong>오늘 아이에게 물어보세요:</strong> ${questionAnimal.parentQuestion || '동물마다 세상을 다르게 보는 이유가 뭘까요?'}`;
+          dom.parentQuestionBox.innerHTML = `<strong>함께 생각해 봐요!</strong> ${questionAnimal.parentQuestion || '동물마다 세상을 다르게 보는 이유가 뭘까요?'}`;
         }
         dom.eyeBook.innerHTML = explored.map(id => {
           const a = ANIMALS[id];
           return `<article class="eye-card">
-            <h3>${a.emoji} ${a.name}의 감각 카드</h3>
+            <h3><img src="assets/${id}.webp" alt="">${a.name}</h3>
             <p class="card-row"><span class="label">미션</span>${a.mission || a.short}</p>
             <p class="card-row"><span class="label">한 줄</span>${a.kid || a.short}</p>
+            <details><summary>더 알아보기</summary>
             <p class="card-row"><span class="label">실제</span>${a.truth || '동물마다 감각을 쓰는 방식이 달라요.'}</p>
             <p class="card-row"><span class="label">앱</span>${a.app || '앱에서는 핵심 감각을 아이가 이해하기 쉽게 비유했어요.'}</p>
             <p class="card-row"><span class="label">생존</span>${a.survival || '각 감각은 먹이, 위험, 서식지 단서를 찾는 데 도움을 줘요.'}</p>
             <p class="card-row"><span class="label">질문</span>${a.parentQuestion || '이 동물은 어떤 단서로 살아남을까요?'}</p>
             <p class="card-row"><span class="label">주의</span>${a.caution || '이 앱은 실제 감각을 단순화한 교육용 시뮬레이션이에요.'}</p>
-          </article>`;
+          </details></article>`;
         }).join('');
       }
 
@@ -3457,6 +2805,7 @@
         cancelAnimationFrame(rafId);
         dom.cameraConsentModal.classList.add('hidden');
         dom.settingsModal.classList.add('hidden');
+        window.speechSynthesis?.cancel();
         showScreen('menu');
         setAnimal(state.animal, false);
       }
@@ -3501,12 +2850,12 @@
       }
 
       function openCameraConsent() {
-        dom.cameraConsentModal.classList.remove('hidden');
+        showDialog(dom.cameraConsentModal);
         updateCameraStatus('카메라를 켜기 전에 보호자 안내를 확인해 주세요.');
       }
 
       function closeCameraConsent() {
-        dom.cameraConsentModal.classList.add('hidden');
+        hideDialog(dom.cameraConsentModal);
       }
 
       async function requestCameraWithConsent() {
@@ -3554,6 +2903,7 @@
           return;
         }
         stopCamera(false);
+        const request = cameraRequest;
         try {
           updateCameraStatus('카메라 권한을 허용해 주세요. 가능하면 후면 카메라를 사용합니다.');
           const stream = await navigator.mediaDevices.getUserMedia({
@@ -3565,13 +2915,14 @@
               frameRate: { ideal: 30, max: 60 }
             }
           });
-          if (state.mode !== 'camera') {
+          if (request !== cameraRequest || state.mode !== 'camera') {
             stream.getTracks().forEach(track => track.stop());
             return;
           }
           cameraStream = stream;
           dom.cameraVideo.srcObject = stream;
           await dom.cameraVideo.play();
+          if (request !== cameraRequest) return;
           updateCameraPrimaryActions();
           updateCameraStatus();
           scheduleCameraInfoHide(10000);
@@ -3579,6 +2930,7 @@
           rafId = requestAnimationFrame(renderCameraFrame);
           speak('라이브 동물 눈 모드야. 주변을 비추고 동물 버튼을 눌러 보자.');
         } catch (err) {
+          if (request !== cameraRequest) return;
           const message = explainCameraError(err);
           updateCameraStatus(`${message} 샘플 장면으로 대체했어요.`);
           startCameraDemo(`${message} 지금은 샘플 장면으로 필터를 볼 수 있어요.`);
@@ -3586,6 +2938,7 @@
       }
 
       function stopCamera(cancelFrame = true) {
+        cameraRequest++;
         if (cancelFrame) state.cameraDemo = false;
         if (cameraStream) {
           cameraStream.getTracks().forEach(track => track.stop());
@@ -3608,18 +2961,23 @@
       }
 
       function init() {
-        buildAnimalButtons(dom.menuAnimals, false);
-        buildAnimalButtons(dom.animalTabs, true);
-        buildAnimalButtons(dom.cameraAnimalTabs, true);
-        if (dom.versionPill) dom.versionPill.textContent = `Beta ${APP_VERSION}`;
+        buildAnimalButtons(dom.menuAnimals);
+        buildAnimalButtons(dom.animalTabs);
+        buildAnimalButtons(dom.cameraAnimalTabs);
+        dom.menuSound.addEventListener('click', quickToggleSound);
+        dom.gentleSwitch.addEventListener('click', () => toggleSetting('gentle'));
+        loadPhotos();
         applySettingsToUI();
         updateCompareButtons();
         updateFullscreenButtons();
         resetPerf();
-        setAnimal('human', false);
+        setAnimal('dog', false);
         renderMission();
         updateHud();
-        dom.startBtn.addEventListener('click', startGame);
+        dom.startBtn.addEventListener('click', () => {
+          if (photos.field) startGame();
+          else loadPhotos();
+        });
         dom.cameraBtn.addEventListener('click', startCameraMode);
         dom.settingsBtn.addEventListener('click', openSettings);
         dom.settingsGameBtn.addEventListener('click', openSettings);
@@ -3678,6 +3036,14 @@
         dom.cameraConsentModal.addEventListener('click', (ev) => { if (ev.target === dom.cameraConsentModal) closeCameraConsent(); });
         dom.gameCanvas.addEventListener('pointerdown', handlePointerDown, { passive: false });
         dom.cameraCanvas.addEventListener('pointerdown', handleCameraPointer, { passive: false });
+        document.addEventListener('keydown', ev => {
+          if (ev.key !== 'Escape') return;
+          if (!dom.settingsModal.classList.contains('hidden')) closeSettings();
+          else if (!dom.cameraConsentModal.classList.contains('hidden')) closeCameraConsent();
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden && state.mode === 'playing' && !state.paused) togglePause();
+        });
         window.addEventListener('blur', () => {
           if (state.mode === 'playing') window.speechSynthesis && window.speechSynthesis.cancel();
         });
