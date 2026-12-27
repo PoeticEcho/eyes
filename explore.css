@@ -38,7 +38,7 @@ button:focus-visible, summary:focus-visible, select:focus-visible {
 }
 .vista {
   position: relative;
-  background: #d7eefa url("assets/meadow.webp") 55% 34% / cover no-repeat;
+  background: #d7eefa var(--scene, url("assets/meadow.webp")) 55% 34% / cover no-repeat;
   height: clamp(455px, min(68svh, 100svh - 240px), 55vw);
   min-height: min(38vw, 635px);
   display: grid;
@@ -281,7 +281,7 @@ button:focus-visible, summary:focus-visible, select:focus-visible {
 
 /* In the field */
 body:not([data-screen="menu"]) {
-  background: linear-gradient(#e7f6f7b8, #fff9e9e0), url("assets/meadow.webp") center / cover fixed;
+  background: linear-gradient(#e7f6f7b8, #fff9e9e0), var(--scene, url("assets/meadow.webp")) center / cover fixed;
 }
 body:not([data-screen="menu"]) .app {
   display: grid;
@@ -506,3 +506,147 @@ body:has(.modal-backdrop:not(.hidden)) { overflow: hidden }
   #cameraScreen .camera-bottom-controls button { min-width: 65px; font-size: 13px }
 }
 body.large-text .field-note, body.large-text #experiment .modal-card { font-size: 1.28rem }
+
+/* Keep the selected animal clear of the title, including narrow phone crops. */
+#menuScreen #albumBtn {
+  width: auto;
+  gap: 8px;
+  padding-inline: 18px;
+  font-size: clamp(16px, 1.4vw, 21px);
+}
+#stampCount { color: #a84a00 }
+body:not([data-scene="dog"]) .vista {
+  background-image: linear-gradient(90deg, #fff8 0%, #fff3 37%, transparent 56%), var(--scene);
+}
+@media (max-width: 700px) and (orientation: portrait) {
+  #menuScreen #albumBtn { padding-inline: 12px; gap: 5px }
+  .navbar { width: 94%; gap: 7px }
+  body:not([data-scene="dog"]) .vista {
+    background-position: 56% 40%;
+    background-image: linear-gradient(transparent 54%, #00271477 80%, #00271433), var(--scene);
+  }
+  body[data-scene="human"] .vista { background-position: 65% 38% }
+  body[data-scene="snake"] .vista { background-position: 54% 38% }
+}
+@media (max-width: 359px) and (max-height: 600px) {
+  .vista { height: 308px }
+  .choose { padding-bottom: max(12px, env(safe-area-inset-bottom)) }
+  #missionPreview { bottom: 26% }
+}
+@media (max-width: 359px) {
+  .wordmark { font-size: 18px }
+  #menuScreen #albumBtn { padding-inline: 9px; font-size: 15px }
+}
+
+/* Photo album */
+#resultScreen .result-card {
+  width: min(100%, 1080px);
+  max-height: none;
+  overflow: visible;
+  padding: clamp(10px, 2vw, 24px);
+  gap: 18px;
+}
+.album-cover {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  background: #fbe9ab url("assets/scene-team.webp") center 40% / cover;
+  border-radius: 23px;
+  height: clamp(180px, 28vw, 302px);
+  padding-right: 58%;
+  gap: 12px;
+}
+#albumTitle {
+  max-width: 6em;
+  font-size: clamp(28px, 4.4vw, 54px);
+  color: var(--forest);
+  -webkit-text-stroke: .13em white;
+  paint-order: stroke fill;
+  line-height: 1.1;
+  transform: rotate(-3deg);
+}
+.score-pill {
+  padding: 6px 18px;
+  font-size: clamp(23px, 3vw, 34px);
+  background: #ffdf7c;
+  color: #663405;
+  box-shadow: 0 4px #d2841a;
+}
+.result-card .result-actions { order: 0; margin: 0; gap: 12px }
+.result-actions .small-btn { min-width: min(34vw, 145px); font-size: 19px }
+.album-heading { font: 400 17px/1.35 var(--display); color: #496356 }
+.album-heading h2 { color: var(--forest); font-size: clamp(25px, 3vw, 34px); margin: 0 0 3px }
+.eye-book { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; align-items: start }
+.eye-card { padding: 8px 8px 12px; background: white; box-shadow: var(--lift) }
+.postcard { position: relative }
+.eye-card .postcard-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2.28;
+  border-radius: 16px;
+  object-fit: cover;
+  object-position: center 34%;
+  background: #eff8ed;
+}
+.sticker {
+  position: absolute;
+  inset: auto auto 10% 6%;
+  display: grid;
+  place-items: center;
+  width: 24%;
+  aspect-ratio: 1;
+  background: #fffaf1df;
+  border-radius: 50%;
+  border: 2px dashed #625947;
+}
+.sticker img { width: 82%; filter: grayscale(1); opacity: .55 }
+.sticker.collected {
+  background: #fff7c1;
+  box-shadow: 0 3px 0 #97622355, 0 5px 10px #2223;
+  border: 3px solid white;
+  transform: rotate(-9deg);
+}
+.collected img { opacity: 1; filter: drop-shadow(0 2px 2px #6637044a) }
+.collected::after {
+  content: '✓';
+  position: absolute;
+  right: -6%;
+  bottom: -4%;
+  border-radius: 50%;
+  background: var(--green);
+  border: 2px solid white;
+  color: white;
+  text-align: center;
+  font: bold 14px/21px system-ui;
+  width: 21px;
+}
+.eye-card h3 { justify-content: space-between; margin: 8px 8px 4px; color: var(--forest) }
+.eye-card button {
+  font: 400 17px/1 var(--display);
+  min-height: 44px;
+  padding: 8px 14px;
+  color: #09583a;
+  background: #e1f6e9;
+  border: 0;
+  border-radius: 24px;
+}
+.eye-card p, .eye-card details { padding-inline: 9px }
+.eye-card p { line-height: 1.5 }
+.eye-card details p { padding: 0 }
+@media (min-width: 621px) {
+  .eye-card { display: flex; flex-direction: column; height: 100% }
+  .eye-card details { margin-top: auto }
+}
+.eye-card summary { padding-block: 10px; margin-top: 4px }
+.parent-question-box { margin: 4px auto; line-height: 1.55 }
+@media (max-width: 940px) {
+  .eye-book { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+@media (max-width: 620px) {
+  .eye-book { grid-template-columns: minmax(0,1fr) }
+  .album-cover { background-position: 65% 40%; padding-right: 62%; height: clamp(139px, 43vw, 234px); gap: 6px }
+  #albumTitle { font-size: 6.4vw }
+  .score-pill { padding: 4px 12px }
+  .result-actions .small-btn { font-size: 17px; padding-inline: 10px }
+  .eye-card .postcard-photo { aspect-ratio: 2.16 }
+}

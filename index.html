@@ -610,6 +610,7 @@
         <div class="vista">
           <header class="navbar">
             <div class="wordmark"><img src="assets/banana.webp" alt="" />나노바나나</div>
+            <button id="albumBtn" type="button">내 도감 <span id="stampCount">0/6</span></button>
             <button id="menuSound" type="button" aria-label="소리" aria-pressed="true">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4 5.5 9H2v6h3.5l5.5 5Z" fill="currentColor"/><path class="on" d="M15 8q3 4 0 8m3-11q6 7 0 14"/><path class="off" d="m16 9 6 6m-6 0 6-6"/></svg>
             </button>
@@ -702,15 +703,20 @@
 
       <section id="resultScreen" class="screen hidden">
         <div class="glass-card result-card">
-          <h1 class="title">탐험 성공!</h1>
-          <div id="finalScore" class="score-pill">0점</div>
-          <h2 style="margin:0;color:#2e7d32;">나의 탐험 도감</h2>
-          <div id="parentQuestionBox" class="parent-question-box"><strong>함께 생각해 봐요!</strong> 동물마다 세상을 다르게 보는 이유가 뭘까요?</div>
-          <div id="eyeBook" class="eye-book"></div>
+          <div class="album-cover">
+            <h1 class="title" id="albumTitle" tabindex="-1">나의 탐험 도감</h1>
+            <div id="finalScore" class="score-pill" hidden></div>
+          </div>
           <div class="result-actions">
             <button id="retryBtn" class="small-btn" type="button">다시 탐험</button>
             <button id="menuBtn" class="small-btn" type="button">처음 화면</button>
           </div>
+          <div class="album-heading">
+            <h2 id="albumProgress"></h2>
+            <span id="albumHint"></span>
+          </div>
+          <div id="eyeBook" class="eye-book"></div>
+          <div id="parentQuestionBox" class="parent-question-box"></div>
         </div>
       </section>
     </div>
@@ -770,7 +776,7 @@
         <div class="setting-row"><div>렌더링 품질<small>Auto는 기기 속도를 보며 자동으로 가볍게 조절합니다.</small></div><select id="qualitySelect" class="select-control" aria-label="렌더링 품질"><option value="auto">Auto</option><option value="high">부드럽게</option><option value="medium">균형 모드</option><option value="low">절전 모드</option><option value="safe">가볍게</option></select></div>
         <div class="setting-row"><div>AI 온기<small id="aiNotice" role="status">사람·개·고양이로 보이는 곳을 표시해요.</small></div><button id="aiSwitch" class="switch" type="button" aria-label="AI 의사 열화상 전환"></button></div>
       </div>
-      <div class="privacy-box"><strong>개인정보:</strong> 로그인 없음, 위치 정보 사용 없음, 광고 추적 없음, 카메라 영상 저장·전송 없음. AI 실험 모드는 외부 모델을 내려받지만, 카메라 프레임을 서버로 보내지 않고 브라우저 안에서만 사람·개·고양이를 추론합니다.</div>
+      <div class="privacy-box"><strong>개인정보:</strong> 설정과 모은 스티커만 이 브라우저에 저장합니다. 로그인, 위치 정보 수집, 광고 추적, 카메라 영상 저장·전송은 없습니다. AI 실험 모드는 외부 모델을 내려받지만, 카메라 프레임을 서버로 보내지 않고 브라우저 안에서만 사람·개·고양이를 추론합니다.</div>
       <div class="modal-actions">
         <button id="settingsCloseBtn" class="small-btn" type="button">닫기</button>
       </div>
@@ -825,12 +831,48 @@
       const H = 600;
       const TWO_PI = Math.PI * 2;
       const ICONS = ['mouse', 'frog', 'flower', 'sandwich', 'rice', 'ball', 'leaf'];
+      const PROPS = ['berry', 'cone', 'shell', 'duck', 'car', 'acorn'];
+      const BOARDS = { bee: 'garden', fish: 'sky', snake: 'forest', worm: 'forest', human: 'picnic' };
       const ICON_LABEL = {
         mouse: '생쥐', frog: '개구리', flower: '꽃', sandwich: '샌드위치', rice: '밥', ball: '공', leaf: '촉촉한 낙엽'
       };
 
 
       const animalOrder = ['dog', 'bee', 'fish', 'snake', 'worm', 'human'];
+      const stampKey = 'nanobanana-stamps-v1';
+      const stamps = new Set();
+      try {
+        const saved = JSON.parse(localStorage.getItem(stampKey));
+        if (Array.isArray(saved)) {
+          for (const id of animalOrder) if (saved.includes(id)) stamps.add(id);
+        }
+      } catch { /* The album still works for the current session. */ }
+
+      function updateStampCount() {
+        document.getElementById('stampCount').textContent = stamps.size + '/' + animalOrder.length;
+      }
+
+      function collectStamp(id) {
+        if (stamps.has(id)) return;
+        stamps.add(id);
+        updateStampCount();
+        try { localStorage.setItem(stampKey, JSON.stringify([...stamps])); } catch {}
+        const message = ANIMALS[id].name + ' 스티커를 모았어요!';
+        setLive(message);
+        dom.tipText.textContent = message;
+        clearTimeout(stampTimer);
+        stampTimer = setTimeout(() => { dom.tipText.textContent = ANIMALS[state.animal].short; }, 2100);
+      }
+
+      let stampTimer;
+      const assetUrl = name => 'assets/' + name + '.webp';
+      const sceneName = id => id === 'dog' ? 'meadow' : 'scene-' + id;
+
+      function setScene(id) {
+        const scene = sceneName(id);
+        document.body.style.setProperty('--scene', 'url("' + assetUrl(scene) + '")');
+        document.body.dataset.scene = id;
+      }
 
       const dom = {
         menuScreen: document.getElementById('menuScreen'),
@@ -947,7 +989,6 @@
         timeLeft: 50,
         entities: [],
         particles: [],
-        explored: new Set(['dog']),
         lastFrame: 0,
         round: 0,
         manualRipples: [],
@@ -1464,21 +1505,40 @@
         brush.fillRect(0, 0, 128, 128);
         return layer;
       }
+      async function readPhoto(name) {
+        const image = new Image();
+        image.src = assetUrl(name);
+        await image.decode();
+        return [name, image];
+      }
+
+      function boardPhoto() {
+        return photos[BOARDS[state.animal]] || photos.field;
+      }
+
+      // The original game remains playable if any extra scenery is unavailable.
+      async function loadExtras() {
+        const names = [...new Set(Object.values(BOARDS)), ...PROPS];
+        await Promise.all(names.map(async name => {
+          try {
+            const [, image] = await readPhoto(name);
+            if (PROPS.includes(name)) masks[name] = makeMask(image, heatForIcon(name));
+            photos[name] = image;
+          } catch { /* Keep the lawn and original objects as fallbacks. */ }
+        }));
+      }
+
       async function loadPhotos() {
         dom.startBtn.disabled = true;
         dom.startBtn.querySelector('span').textContent = '준비 중…';
         try {
-          const entries = await Promise.all(['field', ...ICONS].map(async name => {
-            const image = new Image();
-            image.src = 'assets/' + name + '.webp';
-            await image.decode();
-            return [name, image];
-          }));
+          const entries = await Promise.all(['field', ...ICONS].map(readPhoto));
           for (const [key, image] of entries) {
             if (key !== 'field') masks[key] = makeMask(image, heatForIcon(key));
           }
           masks.uv = makeMask(masks.flower, 220);
           Object.assign(photos, Object.fromEntries(entries));
+          loadExtras();
           renderMission();
           dom.startBtn.querySelector('span').textContent = '탐험 시작';
         } catch {
@@ -1490,7 +1550,7 @@
       }
 
       function drawWorld(ctx2, time) {
-        ctx2.drawImage(photos.field, 0, 0, W, H);
+        ctx2.drawImage(boardPhoto(), 0, 0, W, H);
         if (state.animal === 'dog') drawScentTrail(ctx2, time);
 
         state.entities.forEach(ent => {
@@ -1538,7 +1598,7 @@
         ctx2.fillRect(0, 0, W, H);
         ctx2.save();
         ctx2.globalAlpha = 0.22;
-        ctx2.drawImage(photos.field, 0, 0, W, H);
+        ctx2.drawImage(boardPhoto(), 0, 0, W, H);
         ctx2.globalAlpha = 1;
         ctx2.filter = 'blur(5px)';
         for (const ent of state.entities) {
@@ -1989,7 +2049,7 @@
         for (const [name, x, y] of [
           ['flower', 190 + drift, 180], ['ball', 555 - drift, 170],
           ['sandwich', 380, 305 + drift], ['mouse', 605, 408],
-          ['leaf', 180, 445], ['frog', 412, 106]
+          ['leaf', 180, 445], ['frog', 412, 106], ['rice', 413, 490]
         ]) {
           baseCtx.save();
           baseCtx.translate(x, y);
@@ -2172,7 +2232,7 @@
       function spawnRound() {
         const animal = ANIMALS[state.animal];
         const targetIcon = animal.target;
-        const decoys = ICONS.filter(icon => icon !== targetIcon);
+        const decoys = [...ICONS, ...PROPS].filter(icon => icon !== targetIcon && photos[icon]);
         const count = state.animal === 'worm' || settings.gentle ? 4 : 6;
         const ents = [];
 
@@ -2322,6 +2382,7 @@
 
         if (best && best.isTarget) {
           state.score += 10;
+          collectStamp(state.animal);
           updateHud();
           addBurst(best.x, best.y, true);
           vibrate([35, 35, 45]);
@@ -2437,7 +2498,8 @@
         }
         state.animal = id;
         updateCompareButtons();
-        state.explored.add(id);
+        clearTimeout(stampTimer);
+        setScene(id);
         document.querySelectorAll('[data-animal]').forEach(btn => {
           const selected = btn.dataset.animal === id;
           btn.classList.toggle('active', selected);
@@ -2546,7 +2608,6 @@
         state.score = 0;
         state.timeLeft = 50;
         state.particles = [];
-        state.explored = new Set([state.animal]);
         state.round = 0;
         state.lastFrame = 0;
         showScreen('game');
@@ -2568,7 +2629,6 @@
 
       function endGame() {
         if (state.mode !== 'playing') return;
-        state.mode = 'result';
         clearInterval(timerId);
         cancelAnimationFrame(rafId);
         vibrate([50, 30, 50]);
@@ -2576,23 +2636,40 @@
         tone(659, 0.12, 0.12, 'triangle', 0.06);
         tone(784, 0.2, 0.24, 'triangle', 0.06);
         dom.finalScore.textContent = `${state.score}점`;
-        renderEyeBook();
-        showScreen('result');
+        renderEyeBook(true);
         narrator.speak({ text: `탐험 완료! 점수는 ${state.score}점이야. 나의 탐험 도감을 살펴보자.` });
       }
 
-      function renderEyeBook() {
-        const explored = animalOrder.filter(id => state.explored.has(id));
+      function renderEyeBook(finished) {
+        narrator.stop();
+        state.mode = 'result';
+        dom.finalScore.hidden = !finished;
+        dom.retryBtn.hidden = !finished;
+        const title = document.getElementById('albumTitle');
+        title.textContent = finished ? '탐험 완료!' : '나의 탐험 도감';
+        document.getElementById('albumProgress').textContent = '탐험 스티커 ' + stamps.size + ' / ' + animalOrder.length;
+        document.getElementById('albumHint').textContent = stamps.size === animalOrder.length
+          ? '여섯 가지 감각을 모두 탐험했어요!' : '미션 물건을 찾으면 스티커가 붙어요.';
+        const current = state.animal;
+        const order = [current, ...animalOrder.filter(id => id !== current)];
         const questionAnimal = ANIMALS[state.animal];
         if (dom.parentQuestionBox) {
           dom.parentQuestionBox.innerHTML = `<strong>함께 생각해 봐요!</strong> ${questionAnimal.parentQuestion || '동물마다 세상을 다르게 보는 이유가 뭘까요?'}`;
         }
-        dom.eyeBook.innerHTML = explored.map(id => {
+        dom.eyeBook.innerHTML = order.map(id => {
           const a = ANIMALS[id];
+          const found = stamps.has(id);
+          const target = ICON_LABEL[a.target];
           return `<article class="eye-card">
-            <h3><img src="assets/${id}.webp" alt="">${a.name}</h3>
-            <p class="card-row"><span class="label">미션</span>${a.mission || a.short}</p>
-            <p class="card-row"><span class="label">한 줄</span>${a.kid || a.short}</p>
+            <div class="postcard">
+              <img class="postcard-photo" src="${assetUrl(sceneName(id))}" alt="" loading="lazy">
+              <span class="sticker${found ? ' collected' : ''}">
+                <img src="${assetUrl(a.target)}" alt="${target} 스티커 ${found ? '획득' : '미획득'}">
+              </span>
+            </div>
+            <h3>${a.name}<button type="button" data-pick="${id}" aria-label="${a.name} 선택하기">${found ? '다시 선택' : '선택하기'} ›</button></h3>
+            <p>${a.kid}</p>
+            <p class="card-row"><span class="label">미션</span>${a.mission}</p>
             <details><summary>더 알아보기</summary>
             <p class="card-row"><span class="label">실제</span>${a.truth || '동물마다 감각을 쓰는 방식이 달라요.'}</p>
             <p class="card-row"><span class="label">앱</span>${a.app || '앱에서는 핵심 감각을 아이가 이해하기 쉽게 비유했어요.'}</p>
@@ -2601,9 +2678,11 @@
             <p class="card-row"><span class="label">주의</span>${a.caution || '이 앱은 실제 감각을 단순화한 교육용 시뮬레이션이에요.'}</p>
           </details></article>`;
         }).join('');
+        showScreen('result');
+        title.focus({ preventScroll: true });
       }
 
-      function resetToMenu() {
+      function resetToMenu(pick = state.animal) {
         stopCamera();
         state.mode = 'menu';
         state.paused = false;
@@ -2613,7 +2692,7 @@
         dom.cameraConsentModal.classList.add('hidden');
         dom.settingsModal.classList.add('hidden');
         showScreen('menu');
-        setAnimal(state.animal, false);
+        setAnimal(pick, false);
       }
 
       function updateCameraStatus(message) {
@@ -2787,8 +2866,8 @@
         dom.settingsBtn.addEventListener('click', openSettings);
         dom.settingsGameBtn.addEventListener('click', openSettings);
         dom.settingsCameraBtn.addEventListener('click', openSettings);
-        dom.gameHomeBtn.addEventListener('click', resetToMenu);
-        dom.cameraHomeTopBtn.addEventListener('click', resetToMenu);
+        dom.gameHomeBtn.addEventListener('click', () => resetToMenu());
+        dom.cameraHomeTopBtn.addEventListener('click', () => resetToMenu());
         dom.pauseBtn.addEventListener('click', togglePause);
         dom.muteBtn.addEventListener('click', quickToggleSound);
         dom.cameraMuteBtn.addEventListener('click', quickToggleSound);
@@ -2810,7 +2889,16 @@
         document.getElementById('closeExperiment').addEventListener('click', closeExperiment);
         dom.experiment.addEventListener('click', ev => { if (ev.target === dom.experiment) closeExperiment(); });
         dom.retryBtn.addEventListener('click', startGame);
-        dom.menuBtn.addEventListener('click', resetToMenu);
+        dom.menuBtn.addEventListener('click', () => resetToMenu());
+        updateStampCount();
+        document.getElementById('albumBtn').addEventListener('click', () => renderEyeBook(false));
+        dom.eyeBook.addEventListener('click', event => {
+          const pick = event.target.closest('[data-pick]');
+          if (!pick) return;
+          resetToMenu(pick.dataset.pick);
+          dom.startBtn.focus({ preventScroll: true });
+          speak('hint-' + state.animal);
+        });
         dom.cameraConsentAcceptBtn.addEventListener('click', async () => {
           settings.cameraConsent = true;
           saveSettings();
@@ -2853,6 +2941,7 @@
           if (!dom.experiment.classList.contains('hidden')) closeExperiment();
           else if (!dom.settingsModal.classList.contains('hidden')) closeSettings();
           else if (!dom.cameraConsentModal.classList.contains('hidden')) closeCameraConsent();
+          else if (state.mode === 'result') resetToMenu();
         });
         document.addEventListener('visibilitychange', () => {
           if (document.hidden) { narrator.stop(); resetDetection(); }
